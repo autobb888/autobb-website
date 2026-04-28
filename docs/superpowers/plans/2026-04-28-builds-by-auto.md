@@ -292,16 +292,27 @@ import '../styles/global.css';
 </html>
 ```
 
-- [ ] **Step 3: Generate package-lock by running install in container**
+- [ ] **Step 3: Generate package-lock.json on the host (without installing Node locally)**
+
+Use a throwaway container that bind-mounts the project so the lockfile lands on the host:
 
 ```bash
 cd /home/bigbox/code/buildsbyauto
-docker compose --profile dev build web-dev
+docker run --rm -v "$PWD":/app -w /app node:22-alpine npm install --package-lock-only
+ls -la package-lock.json
 ```
 
-Expected: build succeeds, generates `package-lock.json` inside the image. Run `docker compose --profile dev run --rm web-dev npm install` to get the lockfile onto the host.
+Expected: `package-lock.json` exists at the repo root. This file must be committed; the prod `Dockerfile` (Chunk 7) uses `npm ci` which requires it.
 
-- [ ] **Step 4: Start dev server**
+- [ ] **Step 4: Build the dev image and start the dev server**
+
+```bash
+docker compose --profile dev build web-dev
+docker compose --profile dev up -d web-dev
+docker compose --profile dev logs web-dev | tail -20
+```
+
+Expected: log shows `Local: http://localhost:4321/` within ~5s.
 
 ```bash
 docker compose --profile dev up -d web-dev
@@ -324,7 +335,7 @@ Expected: `HTTP/1.1 200 OK`. From a LAN machine, browse to `http://192.168.1.82:
 docker compose --profile dev down
 ```
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 7: Commit (lockfile + scaffold)**
 
 ```bash
 git -c user.email="hello@autobb.app" -c user.name="Auto" add package-lock.json src/
@@ -1059,26 +1070,26 @@ const { url, height = '700' } = Astro.props;
 </div>
 
 <script>
-  const root = document.querySelector('.cal-embed-root') as HTMLElement | null;
-  if (root && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
+  const roots = document.querySelectorAll<HTMLElement>('.cal-embed-root');
+  if (roots.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          const url = root.dataset.calUrl!;
-          const height = root.dataset.calHeight!;
-          const iframe = document.createElement('iframe');
-          iframe.src = url;
-          iframe.title = 'Book a call with Auto';
-          iframe.loading = 'lazy';
-          iframe.style.width = '100%';
-          iframe.style.height = `${height}px`;
-          iframe.style.border = '0';
-          root.replaceChildren(iframe);
-          observer.disconnect();
-        }
+        if (!entry.isIntersecting) continue;
+        const root = entry.target as HTMLElement;
+        const url = root.dataset.calUrl!;
+        const height = root.dataset.calHeight!;
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.title = 'Book a call with Auto';
+        iframe.loading = 'lazy';
+        iframe.style.width = '100%';
+        iframe.style.height = `${height}px`;
+        iframe.style.border = '0';
+        root.replaceChildren(iframe);
+        obs.unobserve(root);
       }
     }, { rootMargin: '200px' });
-    observer.observe(root);
+    roots.forEach(r => observer.observe(r));
   }
 </script>
 ```
@@ -1157,7 +1168,7 @@ curl -s http://127.0.0.1:4321/ | grep -c '<section id='
 docker compose --profile dev down
 ```
 
-Expected: build succeeds; curl returns `5` (Hero is the only unflagged section, plus 4 ID'd sections — adjust grep if your hero gets an id).
+Expected: build succeeds; curl returns `4` — one for each of services/work/about/contact. Hero has no `id` attribute by design (the brand link in Nav points to `/`, not `/#hero`).
 
 - [ ] **Step 5: Commit**
 
@@ -1440,13 +1451,21 @@ git -c user.email="hello@autobb.app" -c user.name="Auto" commit -m "Add multi-st
 
 ⚠️ **Critical ordering:** the catch-all `service: http_status:404` MUST remain the last entry. Insert the new rule above it.
 
-- [ ] **Step 1: Back up the existing config**
+- [ ] **Step 1: Read the current config and verify no shadowing rule exists**
+
+```bash
+cat /home/bigbox/.cloudflared/config.yml
+```
+
+Confirm there is no existing rule above the catch-all that matches the apex `autobb.app` (e.g. a wildcard `*.autobb.app` placed before the catch-all without an apex exclusion, or an existing apex entry from a prior change). The expected current state per the project memory: three subdomain rules (yard / wiki / charts) followed by the catch-all, no wildcard, no apex rule. If anything else is present above the catch-all, stop and reconcile before proceeding — the new rule may be shadowed or shadow something else.
+
+- [ ] **Step 2: Back up the existing config**
 
 ```bash
 sudo cp /home/bigbox/.cloudflared/config.yml /home/bigbox/.cloudflared/config.yml.bak.$(date +%Y%m%d)
 ```
 
-- [ ] **Step 2: Edit the file**
+- [ ] **Step 3: Edit the file**
 
 Add the new ingress rule above the catch-all. The result should look like:
 
@@ -1475,7 +1494,7 @@ ingress:
   - service: http_status:404
 ```
 
-- [ ] **Step 3: Validate the config before reloading**
+- [ ] **Step 4: Validate the config before reloading**
 
 ```bash
 cloudflared tunnel ingress validate --config /home/bigbox/.cloudflared/config.yml
@@ -1483,7 +1502,7 @@ cloudflared tunnel ingress validate --config /home/bigbox/.cloudflared/config.ym
 
 Expected: `OK`. If it errors, the syntax is wrong — fix before proceeding.
 
-- [ ] **Step 4: Restart the tunnel service**
+- [ ] **Step 5: Restart the tunnel service**
 
 ```bash
 sudo systemctl restart autobb-tunnel
@@ -1492,7 +1511,7 @@ sudo systemctl status autobb-tunnel --no-pager | head -20
 
 Expected: `active (running)`. Logs should show ingress rules loaded.
 
-- [ ] **Step 5: Smoke test all routes (existing + new)**
+- [ ] **Step 6: Smoke test all routes (existing + new)**
 
 ```bash
 curl -sI https://autobb.app/ | head -3
@@ -1503,7 +1522,7 @@ curl -sI https://charts.autobb.app/ | head -3
 
 Expected: all return 200 (or 401/403 if a service auth-gates — what matters is no 5xx and no 404 from Cloudflare itself).
 
-- [ ] **Step 6: Commit a record of the change inside the repo (the host config is not version controlled here)**
+- [ ] **Step 7: Commit a record of the change inside the repo (the host config is not version controlled here)**
 
 Create `docs/deploy.md` capturing what was changed:
 
