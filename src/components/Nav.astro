@@ -9,7 +9,7 @@ const links = [
 <header class="sticky top-0 z-40 bg-[var(--color-bg)]/85 backdrop-blur border-b border-[var(--color-rule)]">
   <div class="max-w-[1100px] mx-auto px-6 py-4 flex items-center justify-between">
     <a href="/" class="font-display text-xl font-semibold tracking-tight">Builds by Auto</a>
-    <nav class="hidden md:flex items-center gap-8 text-sm">
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm">
       {links.map(l => <a href={l.href} class="hover:text-[var(--color-accent)] transition-colors">{l.label}</a>)}
     </nav>
     <a href="/#contact" class="hidden md:inline-block bg-[var(--color-ink)] text-[var(--color-bg)] px-4 py-2 text-sm rounded-sm hover:bg-[var(--color-accent)] transition-colors">Book a call</a>
@@ -24,3 +24,9 @@ const links = [
     </details>
   </div>
 </header>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('header details a').forEach(a => {
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open'));
+  });
+</script>
