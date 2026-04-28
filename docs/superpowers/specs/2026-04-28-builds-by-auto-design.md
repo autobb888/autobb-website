@@ -72,17 +72,21 @@ Rationale: single-page is the convention for senior solo consultants and convert
 
 | Layer | Choice | Rationale |
 |---|---|---|
-| Framework | Astro 5+ | MPA-by-default, ships ~zero JS, MDX for case studies, built for content sites |
-| Styling | Tailwind CSS v4 | Fast utility-first; no design-system overhead needed at this scale |
+| Framework | Astro 5+ (pin exact version in package.json) | MPA-by-default, ships ~zero JS, MDX for case studies, built for content sites |
+| Styling | Tailwind CSS v4 via `@tailwindcss/vite` (pin exact version) | Fast utility-first; no design-system overhead needed at this scale |
 | Components | Plain Astro components | One or two interactive islands max (mobile nav) |
 | Content | MDX files in repo | No CMS — owner is a developer; faster than Sanity/Contentful |
-| Calendar | Cal.com cloud free tier | Embed on Contact section. Self-host later if volume justifies the Postgres+Next.js stack |
+| Calendar | Cal.com cloud free tier | Embed on Contact section, lazy-loaded (intersection observer or `loading="lazy"` on iframe) to protect Lighthouse scores. Self-host later if volume justifies the Postgres+Next.js stack |
 | Form fallback | `mailto:` link | Defer serverless endpoint to v1.1 if spam becomes an issue |
 | Analytics | Deferred to v1.1 | Plausible self-hosted or Umami container can be added later |
 
 ## 6. Build & Deployment (Docker-only)
 
 **Hard requirement:** All build, run, and test happens inside Docker. The host runs no `node`/`npm`.
+
+### .dockerignore
+
+`node_modules/`, `dist/`, `.git/`, `.env*` excluded from build context.
 
 ### Multi-stage Dockerfile
 
@@ -106,13 +110,13 @@ Stage 2 (runtime):  nginx:alpine
 | `web` | default (prod) | Production: built static + nginx | `127.0.0.1:3060:80` |
 | `web-dev` | `dev` | Development: `astro dev` with hot reload, mounts `./` as volume | `127.0.0.1:4321:4321` |
 
-Tests run via `docker compose run --rm web-dev npm test` (no host Node required).
+No automated test suite in v1 (see YAGNI). Type-checking via `docker compose run --rm web-dev npm run check` (Astro's built-in `astro check`) is the only programmatic verification.
 
 ### Hosting on bb server
 
 - **Repo location:** `/home/bigbox/code/buildsbyauto/`
 - **Docker data:** auto (uses existing `/home/bigbox/code/docker` data-root)
-- **Tunnel:** add ingress entry to existing `autobb-tunnel` (`/home/bigbox/.cloudflared/config.yml`) routing root `autobb.app` → `http://localhost:3060`. Existing yard/wiki/charts subdomains untouched.
+- **Tunnel:** add ingress entry to existing `autobb-tunnel` (`/home/bigbox/.cloudflared/config.yml`) routing root `autobb.app` → `http://localhost:3060`. Existing yard/wiki/charts subdomains untouched. **Ordering constraint:** the catch-all `service: http_status:404` MUST remain the last entry in the ingress list — insert the new `autobb.app` rule above it, or the catch-all swallows everything.
 - **TLS:** handled by Cloudflare via the tunnel — nothing to configure locally.
 - **Deploy loop (v1):** `git pull && docker compose up -d --build` on bb. CI/webhook deferred.
 
@@ -154,6 +158,7 @@ Explicitly NOT building in v1. May reconsider after launch if real demand emerge
 - CI/CD webhook deploy (manual `git pull && compose up` is fine for v1)
 - Contact form backend / serverless endpoint (mailto suffices)
 - SEO blog content / pillar pages
+- Automated test suite (no unit/integration tests in v1; verification is manual per Success Criteria)
 
 ## 9. Build Sequence
 
