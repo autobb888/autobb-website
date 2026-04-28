@@ -1,0 +1,33 @@
+---
+import ServiceCard from './ServiceCard.astro';
+
+const services = [
+  {
+    title: 'Custom Websites',
+    description: 'Marketing sites, e-commerce, and small web apps. SEO, analytics, and a CMS if you need one. Built to load fast and stay maintainable.',
+    range: '$1k–$10k',
+    examples: ['Astro', 'Next.js', 'Stripe', 'Sanity', 'Cloudflare'],
+  },
+  {
+    title: 'Business Automation',
+    description: 'Internal tools, workflow automation, and integrations between the systems your team is doing by hand. If your ops are spreadsheets duct-taped to email, I can fix that.',
+    range: '$5k–$25k+',
+    examples: ['TypeScript', 'Postgres', 'n8n', 'Temporal', 'APIs'],
+  },
+  {
+    title: 'AI Integrations',
+    description: 'Custom agents, RAG over your documents, and automation pipelines that use LLMs where they actually help. I built sovguard — an open-source prompt-injection defense — so I know what AI in production really looks like.',
+    range: '$5k–$30k+',
+    examples: ['Claude API', 'OpenAI', 'embeddings', 'agents', 'MCP'],
+  },
+];
+---
+<section id="services" class="max-w-[1100px] mx-auto px-6 py-20 scroll-mt-20">
+  <header class="mb-12">
+    <p class="font-mono text-sm text-[var(--color-ink-muted)]">// what i build</p>
+    <h2 class="font-display text-3xl md:text-4xl mt-2">Three tracks. One engineer.</h2>
+  </header>
+  <div class="flex flex-col gap-12">
+    {services.map(s => <ServiceCard {...s} />)}
+  </div>
+</section>
