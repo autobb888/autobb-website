@@ -17,7 +17,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        PUBLIC_CAL_URL: ${PUBLIC_CAL_URL:-https://cal.com/auto-builds/discovery-20}
+        PUBLIC_CAL_URL: ${PUBLIC_CAL_URL:-}
     image: buildsbyautowebsite:latest
     container_name: buildsbyautowebsite
     ports:
