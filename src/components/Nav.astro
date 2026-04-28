@@ -1,0 +1,26 @@
+---
+const links = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<header class="sticky top-0 z-40 bg-[var(--color-bg)]/85 backdrop-blur border-b border-[var(--color-rule)]">
+  <div class="max-w-[1100px] mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="font-display text-xl font-semibold tracking-tight">Builds by Auto</a>
+    <nav class="hidden md:flex items-center gap-8 text-sm">
+      {links.map(l => <a href={l.href} class="hover:text-[var(--color-accent)] transition-colors">{l.label}</a>)}
+    </nav>
+    <a href="/#contact" class="hidden md:inline-block bg-[var(--color-ink)] text-[var(--color-bg)] px-4 py-2 text-sm rounded-sm hover:bg-[var(--color-accent)] transition-colors">Book a call</a>
+    <details class="md:hidden">
+      <summary class="cursor-pointer list-none p-2" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </summary>
+      <div class="absolute right-6 top-16 bg-[var(--color-bg)] border border-[var(--color-rule)] rounded-sm p-4 flex flex-col gap-3 min-w-48">
+        {links.map(l => <a href={l.href} class="text-sm">{l.label}</a>)}
+        <a href="/#contact" class="bg-[var(--color-ink)] text-[var(--color-bg)] px-4 py-2 text-sm text-center">Book a call</a>
+      </div>
+    </details>
+  </div>
+</header>
