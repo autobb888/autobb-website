@@ -15,7 +15,7 @@
 ## File Structure
 
 ```
-/home/bigbox/code/buildsbyauto/
+/home/bigbox/code/buildsbyautowebsite/
 ├── .dockerignore                    # Exclude node_modules, dist, .git, .env*, docs
 ├── .gitignore                       # node_modules, dist, .astro, .env*
 ├── Dockerfile                       # Multi-stage: builder → nginx runtime
@@ -90,7 +90,7 @@ Skip steps that don't apply for a given task (e.g. don't rebuild prod after a co
 
 ```json
 {
-  "name": "buildsbyauto",
+  "name": "buildsbyautowebsite",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -297,7 +297,7 @@ import '../styles/global.css';
 Use a throwaway container that bind-mounts the project so the lockfile lands on the host:
 
 ```bash
-cd /home/bigbox/code/buildsbyauto
+cd /home/bigbox/code/buildsbyautowebsite
 docker run --rm -v "$PWD":/app -w /app node:22-alpine npm install --package-lock-only
 ls -la package-lock.json
 ```
@@ -1392,8 +1392,8 @@ Replace the `web` service in `docker-compose.yml`:
       dockerfile: Dockerfile
       args:
         PUBLIC_CAL_URL: ${PUBLIC_CAL_URL:-https://cal.com/auto-builds/discovery-20}
-    image: buildsbyauto:latest
-    container_name: buildsbyauto
+    image: buildsbyautowebsite:latest
+    container_name: buildsbyautowebsite
     ports:
       - "127.0.0.1:3060:80"
     restart: unless-stopped
@@ -1409,7 +1409,7 @@ Replace the `web` service in `docker-compose.yml`:
 - [ ] **Step 3: Build prod image**
 
 ```bash
-cd /home/bigbox/code/buildsbyauto
+cd /home/bigbox/code/buildsbyautowebsite
 docker compose build web
 ```
 
@@ -1432,7 +1432,7 @@ Expected: all three HEAD requests return 200; the GET pipeline finds the brand s
 
 ```bash
 docker compose ps
-docker inspect buildsbyauto --format '{{.State.Health.Status}}'
+docker inspect buildsbyautowebsite --format '{{.State.Health.Status}}'
 ```
 
 Expected: `healthy` after the start period elapses.
@@ -1527,7 +1527,7 @@ Expected: all return 200 (or 401/403 if a service auth-gates — what matters is
 Create `docs/deploy.md` capturing what was changed:
 
 ```bash
-cat > /home/bigbox/code/buildsbyauto/docs/deploy.md <<'EOF'
+cat > /home/bigbox/code/buildsbyautowebsite/docs/deploy.md <<'EOF'
 # Deploy Notes
 
 ## Cloudflare Tunnel ingress (one-time)
@@ -1545,7 +1545,7 @@ Validate with: `cloudflared tunnel ingress validate --config /home/bigbox/.cloud
 ## Update / redeploy
 
 ```bash
-cd /home/bigbox/code/buildsbyauto
+cd /home/bigbox/code/buildsbyautowebsite
 git pull
 docker compose up -d --build web
 ```
@@ -1554,7 +1554,7 @@ docker compose up -d --build web
 
 ```bash
 docker compose down web
-docker run -d --name buildsbyauto -p 127.0.0.1:3060:80 buildsbyauto:<previous-tag>
+docker run -d --name buildsbyautowebsite -p 127.0.0.1:3060:80 buildsbyautowebsite:<previous-tag>
 ```
 EOF
 
@@ -1606,7 +1606,7 @@ Expected: ≥95 on Performance, Accessibility, Best Practices, SEO. If Performan
 - [ ] **Step 5: Tag the launch commit**
 
 ```bash
-cd /home/bigbox/code/buildsbyauto
+cd /home/bigbox/code/buildsbyautowebsite
 git -c user.email="hello@autobb.app" -c user.name="Auto" tag -a v0.1.0 -m "Builds by Auto v0.1.0 — initial launch"
 ```
 

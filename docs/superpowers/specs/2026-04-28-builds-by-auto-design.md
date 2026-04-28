@@ -114,7 +114,7 @@ No automated test suite in v1 (see YAGNI). Type-checking via `docker compose run
 
 ### Hosting on bb server
 
-- **Repo location:** `/home/bigbox/code/buildsbyauto/`
+- **Repo location:** `/home/bigbox/code/buildsbyautowebsite/`
 - **Docker data:** auto (uses existing `/home/bigbox/code/docker` data-root)
 - **Tunnel:** add ingress entry to existing `autobb-tunnel` (`/home/bigbox/.cloudflared/config.yml`) routing root `autobb.app` → `http://localhost:3060`. Existing yard/wiki/charts subdomains untouched. **Ordering constraint:** the catch-all `service: http_status:404` MUST remain the last entry in the ingress list — insert the new `autobb.app` rule above it, or the catch-all swallows everything.
 - **TLS:** handled by Cloudflare via the tunnel — nothing to configure locally.
@@ -122,7 +122,7 @@ No automated test suite in v1 (see YAGNI). Type-checking via `docker compose run
 
 ### Port allocation
 
-- `3060` — buildsbyauto prod (new, available)
+- `3060` — buildsbyautowebsite prod (new, available)
 - Existing tunnel ports for reference: `3050` (yard), `5175` (wiki), `8088` (charts)
 
 ## 7. Content Plan
