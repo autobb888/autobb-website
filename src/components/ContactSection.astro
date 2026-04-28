@@ -1,0 +1,13 @@
+---
+import CalEmbed from './CalEmbed.astro';
+const calUrl = import.meta.env.PUBLIC_CAL_URL || 'https://cal.com/auto-builds/discovery-20';
+---
+<section id="contact" class="max-w-[1100px] mx-auto px-6 py-20 scroll-mt-20">
+  <header class="mb-12 max-w-2xl">
+    <p class="font-mono text-sm text-[var(--color-ink-muted)]">// let's talk</p>
+    <h2 class="font-display text-3xl md:text-4xl mt-2">20 minutes. No pitch.</h2>
+    <p class="mt-6 text-base leading-relaxed text-[var(--color-ink-muted)]">Pick a time that works. Tell me what you're trying to build or fix. If I can help, I'll tell you how. If I can't, I'll point you at someone who can.</p>
+  </header>
+  <CalEmbed url={calUrl} />
+  <p class="mt-6 text-sm text-[var(--color-ink-muted)]">Or email <a href="mailto:hello@autobb.app" class="font-mono text-[var(--color-accent)] hover:underline">hello@autobb.app</a>.</p>
+</section>
