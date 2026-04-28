@@ -50,7 +50,7 @@ environment file — compose reads from the shell at build time.)
 ## Rollback
 
 ```bash
-docker compose down web
+docker compose rm -fs web
 docker run -d --name buildsbyautowebsite -p 127.0.0.1:3060:80 buildsbyautowebsite:<previous-tag>
 ```
 
