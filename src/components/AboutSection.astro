@@ -20,7 +20,7 @@ const shipped = [
       <ul class="space-y-4">
         {shipped.map(s => (
           <li>
-            <a href={s.href} class="font-medium hover:text-[var(--color-accent)] transition-colors" target="_blank" rel="noopener">{s.name} →</a>
+            <a href={s.href} class="font-medium hover:text-[var(--color-accent)] transition-colors" target="_blank" rel="noopener noreferrer">{s.name} →</a>
             <p class="text-sm text-[var(--color-ink-muted)] mt-1">{s.desc}</p>
           </li>
         ))}
