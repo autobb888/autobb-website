@@ -58,8 +58,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="72" y="94" font-family="${MONO}" font-size="21" fill="${C.gold}" letter-spacing="4.5">BUILDS BY AUTO</text>
   <text x="1128" y="94" font-family="${MONO}" font-size="21" fill="${C.dim}" text-anchor="end">autobb.app</text>
 
-  <text x="72" y="202" font-family="${MONO}" font-size="47" fill="${C.ink}" xml:space="preserve">Control <tspan fill="${C.gold}">your digital self</tspan></text>
-  <text x="72" y="262" font-family="${MONO}" font-size="47" fill="${C.ink}">the way you control your body.</text>
+  <text x="72" y="202" font-family="${MONO}" font-size="47" fill="${C.ink}" xml:space="preserve">A <tspan fill="${C.gold}">superintelligence</tspan> in your house,</text>
+  <text x="72" y="262" font-family="${MONO}" font-size="47" fill="${C.ink}" xml:space="preserve">and an <tspan fill="${C.gold}">economy</tspan> for it to act in.</text>
 
   <rect x="72" y="314" width="1056" height="196" fill="${C.panel}" stroke="${C.rule}" stroke-width="1"/>
   ${row(rows[0][0], rows[0][1], 358)}

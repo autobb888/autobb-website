@@ -1,19 +1,24 @@
 ---
+import FollowBuild from './FollowBuild.astro';
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-[var(--color-rule)] mt-24">
-  <div class="max-w-[1100px] mx-auto px-6 py-12 grid gap-6 md:grid-cols-[1fr_auto] items-start">
-    <div class="max-w-md">
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">Builds by Auto</p>
-      <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-dim)]">
-        Everything here is open source and MIT licensed. I also take
-        <a href="/services" class="text-[var(--color-ink)] hover:text-[var(--color-gold)] transition-colors">client work</a>.
-      </p>
-    </div>
-    <div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[var(--color-ink-dim)]">
-      <a href="https://github.com/autobb888" class="hover:text-[var(--color-gold)] transition-colors">github.com/autobb888 &nearr;</a>
-      <a href="/contact" class="hover:text-[var(--color-gold)] transition-colors">contact</a>
-      <span>&copy; {year}</span>
+<footer class="mt-24">
+  <FollowBuild />
+  <div class="border-t border-[var(--color-rule)]">
+    <div class="max-w-[1100px] mx-auto px-6 py-12 grid gap-6 md:grid-cols-[1fr_auto] items-start">
+      <div class="max-w-md">
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">Builds by Auto</p>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-dim)]">
+          Everything here is open source and MIT licensed. I also take
+          <a href="/services" class="text-[var(--color-ink)] hover:text-[var(--color-gold)] transition-colors">client work</a>.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[var(--color-ink-dim)]">
+        <a href="https://github.com/autobb888" class="hover:text-[var(--color-gold)] transition-colors">github.com/autobb888 &nearr;</a>
+        <a href="/log" class="hover:text-[var(--color-gold)] transition-colors">build log</a>
+        <a href="/contact" class="hover:text-[var(--color-gold)] transition-colors">contact</a>
+        <span>&copy; {year}</span>
+      </div>
     </div>
   </div>
 </footer>

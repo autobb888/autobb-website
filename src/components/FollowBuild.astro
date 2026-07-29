@@ -1,0 +1,60 @@
+---
+// "Follow the build" capture band, rendered site-wide from the footer.
+//
+// Until an email/list provider is chosen, the live follow path is the GitHub
+// profile — a real, working affordance, not a "coming soon" placeholder. Set
+// PUBLIC_SUBSCRIBE_URL (the provider's form endpoint) at build time and the
+// email form renders instead. NOTE: the CSP `form-action` in nginx.conf is
+// currently 'self', so the provider's host must be added there for the POST to
+// be allowed once the form is live.
+const subscribe = import.meta.env.PUBLIC_SUBSCRIBE_URL;
+const github = 'https://github.com/autobb888';
+---
+<section class="border-t border-[var(--color-rule)]">
+  <div class="max-w-[1100px] mx-auto px-6 py-14 md:py-16 grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+    <div class="max-w-xl">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">// follow the build</p>
+      <h2 class="mt-3 font-display text-2xl md:text-[1.9rem] leading-[1.15]">This gets built in public.</h2>
+      <p class="mt-3 text-base leading-relaxed text-[var(--color-ink-dim)]">
+        One person, four projects, shipped on hardware in a spare room. Watch each one land &mdash;
+        milestones, demos, and the occasional teardown of how it works.
+      </p>
+    </div>
+
+    {subscribe ? (
+      <form method="post" action={subscribe} class="w-full md:w-auto md:justify-self-end">
+        <div class="flex flex-wrap gap-2">
+          <label class="sr-only" for="follow-email">Email address</label>
+          <input
+            id="follow-email"
+            type="email"
+            name="email"
+            required
+            placeholder="you@email.com"
+            autocomplete="email"
+            class="min-w-0 flex-1 md:w-64 font-mono text-sm px-4 py-2.5 rounded-sm bg-[var(--color-panel)] border border-[var(--color-rule)] text-[var(--color-ink)] placeholder:text-[var(--color-ink-dim)] focus:outline-none focus:border-[var(--color-gold)]"
+          />
+          <button
+            type="submit"
+            class="font-mono text-sm px-5 py-2.5 rounded-sm bg-[var(--color-gold)] text-[var(--color-ground)] font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
+          >
+            Follow the build &rarr;
+          </button>
+        </div>
+        <p class="mt-2 font-mono text-[11px] text-[var(--color-ink-dim)]">A couple of emails a month. No spam, no pitch.</p>
+      </form>
+    ) : (
+      <div class="flex flex-col gap-2 md:items-end md:justify-self-end">
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-mono text-sm px-5 py-2.5 rounded-sm bg-[var(--color-gold)] text-[var(--color-ground)] font-medium hover:opacity-90 transition-opacity"
+        >
+          Watch on GitHub <span aria-hidden="true">&nearr;</span>
+        </a>
+        <a href="/log" class="font-mono text-xs text-[var(--color-ink-dim)] hover:text-[var(--color-gold)] transition-colors">read the build log &rarr;</a>
+      </div>
+    )}
+  </div>
+</section>
