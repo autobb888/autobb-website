@@ -41,6 +41,11 @@ try {
     el.classList.remove('opacity-0');
     el.classList.add('settle');
   }
+
+  // Point the share link at this exact instant, so /stamp recomputes the same
+  // name the visitor is looking at here.
+  const share = document.getElementById('hero-share');
+  if (share && s.scales?.utcMs != null) share.href = '/stamp?t=' + s.scales.utcMs;
 } catch (err) {
   // Never leave the hero mid-sentence if the computation fails.
   document.getElementById('fix-display').textContent =

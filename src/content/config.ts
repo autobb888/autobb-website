@@ -38,6 +38,12 @@ const work = defineCollection({
     liveUrl: z.string().url().optional(),
     /** Repo or package reference, shown as plain text. */
     repo: z.string().optional(),
+    /**
+     * The one action this project is ready for, matched to its maturity: install
+     * it, watch it live, or stamp a moment. Rendered as the primary button on the
+     * case study. Omit for a project with no next step to offer yet.
+     */
+    cta: z.object({ label: z.string(), href: z.string() }).optional(),
     /** Surfaced on the homepage. Everything appears on /building regardless. */
     featured: z.boolean().default(false),
     order: z.number(),

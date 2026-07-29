@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// A shareable FIX-137 stamp. With ?t=<unix ms> it recomputes the exact instant
+// someone shared; without it, the moment you arrived. Either way the name is a
+// pure function of the sky, so the link resolves identically for everyone.
+---
+<BaseLayout
+  title="Stamp this moment — FIX-137 · Builds by Auto"
+  description="Name the instant you're reading this — computed in your browser from the moon, eight bodies and three pulsars. Share the link and anyone, anywhere, at any later date recomputes the identical name. 27 KB, no network."
+>
+  <section class="max-w-[820px] mx-auto px-6 pt-16 pb-24 md:pt-20">
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">
+      FIX-137 &middot; a moment, named from the sky
+    </p>
+
+    <h1 class="mt-5 font-display text-3xl md:text-5xl leading-[1.08] max-w-3xl">
+      Stamp this moment.
+    </h1>
+
+    <p id="stamp-banner" class="mt-4 text-sm leading-relaxed text-[var(--color-ink-dim)] max-w-2xl">
+      Computing the sky&hellip;
+    </p>
+
+    <!-- Readout panel: identical structure to the hero, driven by /stamp-page.js. -->
+    <div class="mt-8 rounded-sm border border-[var(--color-rule)] bg-[var(--color-panel)]/70 p-5 md:p-7">
+      <p
+        id="fix-display"
+        class="font-mono text-[13px] md:text-[17px] leading-relaxed break-all text-[var(--color-ink)] tabular"
+      >
+        <span class="text-[var(--color-ink-dim)]">computing the sky&hellip;</span>
+      </p>
+
+      <dl id="fix-table" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 font-mono text-[12px] md:text-[13px] tabular opacity-0">
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">moon.distance</dt><dd data-f="moonDist">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">moon.illumination</dt><dd data-f="moonIll">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">lunation</dt><dd data-f="lunation">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">sun.lon</dt><dd data-f="sunLon">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">J0437&minus;4715.phase</dt><dd data-f="p1">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">J1909&minus;3744.phase</dt><dd data-f="p2">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">B1937+21.phase</dt><dd data-f="p3">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">t (TDB s. J2000)</dt><dd data-f="t">&mdash;</dd>
+        </div>
+      </dl>
+
+      <div id="fix-id-row" class="mt-6 pt-4 border-t border-[var(--color-rule)] opacity-0">
+        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-dim)]">stamp id &middot; sha256</p>
+        <p id="fix-id" class="font-mono text-[11px] md:text-[12px] break-all mt-1.5 text-[var(--color-gold)]">&mdash;</p>
+      </div>
+    </div>
+
+    <!-- Share. The button writes a ?t=<ms> permalink to the clipboard; if the
+         browser blocks that, the URL is revealed in a field to select by hand. -->
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button
+        id="copy-link"
+        type="button"
+        class="inline-flex items-center gap-2 font-mono text-sm px-5 py-2.5 rounded-sm bg-[var(--color-gold)] text-[var(--color-ground)] font-medium hover:opacity-90 transition-opacity"
+      >
+        <span data-label>copy link to this moment</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+      <input
+        id="share-url"
+        type="text"
+        readonly
+        hidden
+        class="flex-1 min-w-0 font-mono text-xs px-3 py-2 rounded-sm bg-[var(--color-panel)] border border-[var(--color-rule)] text-[var(--color-ink-dim)]"
+      />
+    </div>
+
+    <div class="mt-14 pt-8 border-t border-[var(--color-rule)] max-w-2xl">
+      <p class="text-base leading-relaxed text-[var(--color-ink-dim)]">
+        Nothing was fetched to make this. FIX-137 names a moment from the agreed model of the sky
+        &mdash; the moon&rsquo;s distance and phase, eight solar-system bodies, and the rotational
+        phase of three millisecond pulsars &mdash; in one 27&nbsp;KB file with no dependencies and no
+        network call. That is why any two observers, anywhere, at any later date, compute the identical
+        name.
+        <a href="/work/fix137" class="text-[var(--color-ink)] hover:text-[var(--color-gold)] transition-colors underline decoration-[var(--color-rule)] underline-offset-4">Read the standard &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Must stay external + is:inline: the CSP has no 'unsafe-inline'. -->
+  <script type="module" src="/stamp-page.js" is:inline></script>
+</BaseLayout>
