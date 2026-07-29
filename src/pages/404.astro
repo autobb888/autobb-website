@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  title="Not found — Builds by Auto"
+  description="That page doesn't exist. Here's what does."
+>
+  <section class="max-w-[1100px] mx-auto px-6 py-24 md:py-32">
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// 404</p>
+
+    <h1 class="mt-5 font-display text-[2.1rem] md:text-[3.2rem] leading-[1.08] max-w-3xl">
+      Nothing at that address.
+      <span class="text-[var(--color-gold)]">These four exist.</span>
+    </h1>
+
+    <p class="mt-6 text-base leading-relaxed text-[var(--color-ink-dim)] max-w-xl">
+      A wrong link, a typo, or something I moved. The four projects are below, or start
+      from <a href="/" class="text-[var(--color-ink)] hover:text-[var(--color-gold)] transition-colors underline decoration-[var(--color-rule)] underline-offset-4">the top</a>.
+    </p>
+
+    <ul class="mt-14 border-t border-[var(--color-rule)]">
+      {work.map(w => (
+        <li>
+          <a
+            href={`/work/${w.id}`}
+            class="group grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-5 border-b border-[var(--color-rule)] transition-colors hover:bg-[var(--color-panel)]/60"
+          >
+            <p class="font-display text-xl transition-colors group-hover:text-[var(--color-gold)]">{w.data.title}</p>
+            <p class="text-sm leading-relaxed text-[var(--color-ink-dim)] max-w-xl">{w.data.tagline}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

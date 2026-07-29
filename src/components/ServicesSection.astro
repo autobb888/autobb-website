@@ -16,16 +16,21 @@ const services = [
   },
   {
     title: 'AI Integrations',
-    description: 'Custom agents, RAG over your documents, and automation pipelines that use LLMs where they actually help. I built sovguard — an open-source prompt-injection defense — so I know what AI in production really looks like.',
+    description: 'Custom agents, RAG over your documents, and automation pipelines that use LLMs where they actually help. SovGuard, the open-source prompt-injection defense in the stack, came out of doing this work, so I know what AI in production really looks like.',
     range: '$5k–$30k+',
     examples: ['Claude API', 'OpenAI', 'embeddings', 'agents', 'MCP'],
   },
 ];
 ---
 <section id="services" class="max-w-[1100px] mx-auto px-6 py-20 scroll-mt-20">
-  <header class="mb-12">
-    <p class="font-mono text-sm text-[var(--color-ink-muted)]">// what i build</p>
-    <h2 class="font-display text-3xl md:text-4xl mt-2">Three tracks. One engineer.</h2>
+  <header class="mb-12 max-w-2xl">
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// client work</p>
+    <h1 class="mt-4 font-display text-4xl md:text-5xl leading-[1.1]">I build this for other people too.</h1>
+    <p class="mt-6 text-base leading-relaxed text-[var(--color-ink-dim)]">
+      Everything else on this site I designed, built and run myself. These are the three shapes that
+      work takes when it&rsquo;s for someone else. The ranges are a starting point rather than a
+      quote &mdash; tell me the problem and I&rsquo;ll tell you what it actually takes.
+    </p>
   </header>
   <div class="flex flex-col gap-12">
     {services.map(s => <ServiceCard {...s} />)}

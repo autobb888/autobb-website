@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StackSection from '../components/StackSection.astro';
+---
+<BaseLayout
+  title="The stack — Builds by Auto"
+  description="Four projects in four layers: a personal AI you run yourself, the exchange its agent hires through, the trust boundary between strangers, and the timestamp underneath. One stack, or any single piece on its own."
+>
+  <StackSection />
+
+  <section class="max-w-[1100px] mx-auto px-6 pb-24">
+    <div class="md:pl-[11.5rem] pt-10 border-t border-[var(--color-rule)] max-w-2xl">
+      <p class="text-base leading-relaxed text-[var(--color-ink-dim)]">
+        All of it built by one person, on hardware in a spare room, mostly by directing AI and
+        then testing the result against real failures until it held.
+        <a href="/about" class="text-[var(--color-ink)] hover:text-[var(--color-gold)] transition-colors underline decoration-[var(--color-rule)] underline-offset-4">Who that is &rarr;</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

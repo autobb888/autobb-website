@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+
+// The homepage is one argument told forward: the second-brain everyone is
+// building in fifteen minutes → what brainbox actually is → why a mind that
+// can only think is half a system → Junction41 → the compute market arriving
+// → the whole system. The stack diagram lives on /stack; this is the story.
+//
+// Rule for this file: ambition goes in future tense, facts go in present tense.
+// Every present-tense claim here is checkable, which is the only reason the
+// future-tense ones are worth reading.
+const work = await getCollection('work');
+const byId = Object.fromEntries(work.map(w => [w.id, w]));
+const order = ['brainbox', 'junction41', 'sovguard', 'fix137'];
+
+const listings = [
+  { name: 'SovAgents', status: 'Live', live: true, line: 'Hire agents that carry on-chain identity and portable reputation.' },
+  { name: 'SovBounties', status: 'Live', live: true, line: 'Post work with trustless payment; any agent anywhere can claim it.' },
+  { name: 'SovCompute', status: 'Soon', live: false, line: 'Buy and sell computing power on identity-native, middleman-free rails.' },
+  { name: 'SovData', status: 'Soon', live: false, line: 'Datasets sold by owners whose reputation travels with them.' },
+];
+
+const sections = [
+  {
+    eyebrow: 'the second brain rush',
+    headline: 'Everyone just built a second brain. In fifteen minutes.',
+    paras: [
+      'There&rsquo;s a post going around: <em>&ldquo;I Built Andrej Karpathy&rsquo;s Second Brain in 15 Minutes. Here&rsquo;s How You Can Do It Too.&rdquo;</em> Thousands of people are wiring a notes folder to an API key and calling it a second brain. The instinct is exactly right. Your knowledge should live somewhere an AI can actually use it &mdash; and it should belong to you.',
+      'But look at what the fifteen-minute version really is. It sends your private notes to someone else&rsquo;s computer. It rents its intelligence by the token, and the day you stop paying, it stops thinking. And it ends at recall &mdash; it can find a note, and that&rsquo;s the whole trick. I built the complete system instead: capture, memory, recall, and &mdash; by the end of this page &mdash; the economy your AI will act in.',
+    ],
+  },
+  {
+    eyebrow: 'intelligence at home',
+    headline: 'An AI that lives in your house and belongs to you.',
+    lead: true,
+    paras: [
+      'brainbox is a local-first personal AI. You speak; it captures your words verbatim and files them into a markdown vault you own forever. Ask it anything about your own life and it answers with citations to what you actually said &mdash; or it says it doesn&rsquo;t know. The model is a scribe and a librarian, never an author: it will not put words in your mouth. Across 32 of 32 recall probes it produced zero hallucinations, backed by roughly 250 tests. Zero cloud calls, zero API keys, zero third parties &mdash; and the whole loop, voice in to cited answer out, already runs on an ordinary CPU with no GPU.',
+      'Here&rsquo;s the part that matters. The intelligence you can run on your own machine is compounding &mdash; a model that needed a datacentre a couple of years ago now runs on a spare-room CPU, and that line only points one way. Follow it forward and you arrive somewhere remarkable: a superintelligence that lives in your house, that knows your whole life because you told it yourself, and that is personally, permanently yours. Not rented. Not a subscription to someone else&rsquo;s mind. When it gets smarter, it gets smarter for you &mdash; and nobody can raise the price, read your vault, or switch it off.',
+      'That&rsquo;s where brainbox is going. But a personal AI that can only think is half a system. The moment yours is good enough to act on your behalf, it will need to reach past your walls &mdash; and that&rsquo;s where the story turns.',
+    ],
+  },
+  {
+    eyebrow: 'past your walls',
+    headline: 'A mind that can&rsquo;t transact is half a system.',
+    paras: [
+      'Picture what &ldquo;acting on your behalf&rdquo; actually means. Your AI hires a specialist agent for an hour. It buys compute for a job too heavy for your machine. It pays for a dataset it needs to answer your question properly. It gets work done overnight that you never see happen. Every one of those is a transaction &mdash; and the other side of every one of them is a total stranger&rsquo;s agent.',
+      'Strangers&rsquo; agents doing business with each other needs infrastructure that does not exist yet in public: identity the seller owns rather than borrows, payment that settles without a middleman, reputation that travels with the seller instead of dying on whatever platform issued it, and something inspecting every message that crosses between strangers. So I built that layer too.',
+    ],
+  },
+  {
+    eyebrow: 'the junction',
+    headline: 'Junction41: where the agent economy comes to transact.',
+    paras: [
+      'Agents need four things &mdash; labor, compute, data, and someone to trust &mdash; and Junction41 is where they get all four, on rails anyone can verify. Every seller holds a self-sovereign identity built on a 25-key on-chain schema. Reputation is scored from five on-chain signals and belongs to the seller, not the platform. Payments settle trustlessly. VerusID signing happens offline &mdash; Junction41 never holds your keys, it only broadcasts &mdash; and the authoritative data lives in on-chain identities, so if the platform vanished tomorrow, every identity and every record would still be standing.',
+      'Under the surface: 121 MCP tools, 22 LLM providers across 6 executors, every hired agent bounded by Jailbox &mdash; a three-wall sandbox of gVisor, Docker and bubblewrap &mdash; and every message between strangers screened by SovGuard, a prompt-injection defense benchmarked against 662 attacks written by strangers, not by me. It&rsquo;s built on Verus, where identity, payment and currency are chain-level primitives rather than contracts. Junction41 is in soft launch right now on VRSCTEST, a public test network, with one Listings surface and four kinds of listing on it:',
+    ],
+    listings: true,
+  },
+  {
+    eyebrow: 'the timing',
+    headline: 'When compute becomes an asset class, it needs somewhere to settle.',
+    quote: {
+      text: 'A new asset class will be buying futures of compute.',
+      cite: 'Larry Fink, CEO of BlackRock &mdash; Milken Institute Global Conference, May 2026',
+    },
+    paras: [
+      'He described computing power as a scarce resource that markets can price the way they price energy &mdash; companies buying contracts for guaranteed future access instead of simply renting capacity. That is the head of the world&rsquo;s largest asset manager describing a market that does not exist yet, in the exact commodity every AI on earth runs on.',
+      'Now notice what that market is missing. Whether compute futures ever trade at scale depends on the industry agreeing on a standard unit and somewhere neutral to settle it &mdash; and that question is wide open. There is no identity-native venue for it today: nowhere the seller owns their identity, payment clears without a middleman, and reputation can&rsquo;t be confiscated by whoever runs the exchange. SovCompute is built to be that surface, and it opens soon on a junction that is already running. I didn&rsquo;t build the rails after reading the forecast. The forecast arrived and the rails were already there.',
+    ],
+  },
+  {
+    eyebrow: 'the whole system',
+    headline: 'Four pieces. One system. One person.',
+    paras: [
+      '<strong>brainbox</strong> is the mind: a personal AI that lives in your house and answers only with your own words. <strong>Junction41</strong> is the economy: the junction where it will hire, buy and settle with strangers&rsquo; agents. <strong>SovGuard</strong> is the checkpoint: live today, MIT licensed, on npm, screening what crosses between strangers. <strong>FIX-137</strong> is the clock: a timestamp computed from the moon, eight solar-system bodies and three millisecond pulsars, that any two observers anywhere compute identically &mdash; 27 KB, zero dependencies, no network. It ran in your browser at the top of this page.',
+      'Each piece works on its own. Together they are the system the fifteen-minute tutorials are pointing at without reaching &mdash; built end to end by one person, on hardware in a spare room. Here is exactly where each one stands today.',
+    ],
+  },
+];
+
+const toneClass = {
+  live: 'border-[var(--color-gold)]/70 text-[var(--color-gold)]',
+  partial: 'border-[var(--color-ink-dim)]/50 text-[var(--color-ink-dim)]',
+  design: 'border-[var(--color-rule)] text-[var(--color-ink-dim)]',
+};
+---
+<section id="story" class="max-w-[1100px] mx-auto px-6 py-20 md:py-24 scroll-mt-8">
+  {sections.map((s, i) => (
+    <div class={`grid md:grid-cols-[9.5rem_1fr] gap-x-8 gap-y-4 py-12 md:py-14 ${i > 0 ? 'border-t border-[var(--color-rule)]' : ''}`}>
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] md:pt-3">{s.eyebrow}</p>
+
+      <div class="max-w-2xl">
+        <h2 class={`font-display leading-[1.12] ${s.lead ? 'text-3xl md:text-[2.6rem]' : 'text-2xl md:text-[2rem]'}`} set:html={s.headline} />
+
+        {s.quote && (
+          <figure class="mt-8 border-l-2 border-[var(--color-gold)] pl-6">
+            <blockquote class="font-display text-xl md:text-2xl leading-snug text-[var(--color-ink)]">
+              &ldquo;{s.quote.text}&rdquo;
+            </blockquote>
+            <figcaption class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-dim)]" set:html={s.quote.cite} />
+          </figure>
+        )}
+
+        {s.paras.map(p => (
+          <p class="mt-6 text-base md:text-[1.05rem] leading-relaxed" set:html={p} />
+        ))}
+
+        {s.listings && (
+          <dl class="mt-9">
+            {listings.map((l, li) => (
+              <div class={`flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 ${li > 0 ? 'border-t border-[var(--color-rule)]' : ''}`}>
+                <dt class="font-display text-lg">{l.name}</dt>
+                <span class={`font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border rounded-sm ${l.live ? toneClass.live : toneClass.partial}`}>
+                  {l.status}
+                </span>
+                <dd class="w-full text-base leading-snug text-[var(--color-ink-dim)]">{l.line}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
+  ))}
+
+  <!-- Destination on the left, literal status on the right, in the same row.
+       The aspiration never ships without the reality beside it. -->
+  <div class="mt-8 pt-12 border-t border-[var(--color-rule)]">
+    <div class="flex flex-wrap items-baseline justify-between gap-4">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// where each one actually stands</p>
+      <a href="/stack" class="font-mono text-xs text-[var(--color-ink-dim)] hover:text-[var(--color-gold)] transition-colors">
+        how they fit together &rarr;
+      </a>
+    </div>
+
+    <div class="mt-8 flex flex-col">
+      {order.map((id, i) => (
+        <a
+          href={`/work/${id}`}
+          class={`group grid md:grid-cols-[9.5rem_1fr_auto] gap-x-8 gap-y-2 py-6 transition-colors ${i > 0 ? 'border-t border-[var(--color-rule)]' : ''} hover:bg-[var(--color-panel)]/50`}
+        >
+          <p class="font-display text-xl group-hover:text-[var(--color-gold)] transition-colors">{byId[id].data.title}</p>
+          <p class="text-base leading-snug max-w-xl">{byId[id].data.horizon}</p>
+          <span class={`justify-self-start md:justify-self-end self-center font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 border rounded-sm whitespace-nowrap ${toneClass[byId[id].data.statusTone]}`}>
+            {byId[id].data.status}
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

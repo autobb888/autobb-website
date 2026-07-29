@@ -2,18 +2,48 @@
 import CalEmbed from './CalEmbed.astro';
 const calUrl = import.meta.env.PUBLIC_CAL_URL;
 ---
-<section id="contact" class="max-w-[1100px] mx-auto px-6 py-20 scroll-mt-20">
+<section id="contact" class="max-w-[1100px] mx-auto px-6 py-20 md:py-28 scroll-mt-20">
   <header class="mb-12 max-w-2xl">
-    <p class="font-mono text-sm text-[var(--color-ink-muted)]">// let's talk</p>
-    <h2 class="font-display text-3xl md:text-4xl mt-2">Tell me what you're building.</h2>
-    <p class="mt-6 text-base leading-relaxed text-[var(--color-ink-muted)]">Drop me an email with what you're trying to build or fix. If I can help, I'll tell you how. If I can't, I'll point you at someone who can.</p>
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// let's talk</p>
+    <h1 class="mt-4 font-display text-4xl md:text-5xl leading-[1.1]">Tell me what you&rsquo;re building.</h1>
+    <p class="mt-6 text-base leading-relaxed text-[var(--color-ink-dim)]">
+      Client work, something in the stack you want to use, or a bug you&rsquo;ve found &mdash; say
+      what you&rsquo;re trying to build or fix. If I can help, I&rsquo;ll tell you how. If I
+      can&rsquo;t, I&rsquo;ll point you at someone who can.
+    </p>
   </header>
-  {calUrl ? (
-    <>
+
+  {calUrl && (
+    <div class="mb-12">
       <CalEmbed url={calUrl} />
-      <p class="mt-6 text-sm text-[var(--color-ink-muted)]">Or email <a href="mailto:hello@autobb.app" class="font-mono text-[var(--color-accent)] hover:underline">hello@autobb.app</a>.</p>
-    </>
-  ) : (
-    <a href="mailto:hello@autobb.app" class="inline-block font-mono text-base bg-[var(--color-ink)] text-[var(--color-bg)] px-6 py-3 rounded-sm hover:bg-[var(--color-accent)] transition-colors">hello@autobb.app →</a>
+    </div>
   )}
+
+  <div class="grid sm:grid-cols-2 gap-4 max-w-3xl">
+    <a
+      href="https://github.com/autobb888"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="border border-[var(--color-rule)] rounded-sm p-6 hover:border-[var(--color-gold)] transition-colors group"
+    >
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-dim)]">Anything technical</p>
+      <p class="mt-2 font-display text-xl group-hover:text-[var(--color-gold)] transition-colors">GitHub &nearr;</p>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-dim)]">
+        Open an issue on the relevant repo &mdash; bugs, questions about the SDKs, or anything about
+        the security engine. Fastest route, and the answer helps whoever asks next.
+      </p>
+    </a>
+
+    <a
+      href="/services"
+      class="border border-[var(--color-rule)] rounded-sm p-6 hover:border-[var(--color-gold)] transition-colors group"
+    >
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-dim)]">Client work</p>
+      <p class="mt-2 font-display text-xl group-hover:text-[var(--color-gold)] transition-colors">What I take on &rarr;</p>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-dim)]">
+        Three tracks, with ranges, so you know before you ask. Start there, then send me the scope
+        through GitHub and I&rsquo;ll come back with what it actually takes.
+      </p>
+    </a>
+  </div>
 </section>

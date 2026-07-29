@@ -1,36 +1,60 @@
 @import "tailwindcss";
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/600.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
 @import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
+/*
+  "The Fix" — palette and type taken from FIX-137's own world: a night sky,
+  almanac paper, and a brass instrument. Bone-white ink (not pure white) and
+  slate keep the dark ground from reading as a terminal.
+*/
 @theme {
-  --color-bg: #FAFAF7;
-  --color-ink: #1A1A1A;
-  --color-ink-muted: #5A5A5A;
-  --color-rule: #E5E3DD;
-  --color-accent: #2952CC;
+  --color-ground: #0A0F1E;    /* night */
+  --color-panel: #101728;     /* raised surface */
+  --color-ink: #E9E4D6;       /* almanac paper */
+  --color-ink-dim: #7E8AA3;   /* slate — secondary text */
+  --color-gold: #C8A34A;      /* brass — the only accent */
+  --color-rule: #1E2A45;      /* hairline */
 
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
   font-family: var(--font-sans);
-  background: var(--color-bg);
+  background: var(--color-ground);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
 
-body {
-  font-feature-settings: "ss01", "cv11";
-}
+body { font-feature-settings: "ss01", "cv11"; }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Ephemeris tables: figures must align in columns to read as instrument data. */
+.tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* The one orchestrated moment: stamp values settle in on load. */
+@keyframes settle {
+  from { opacity: 0; transform: translateY(0.35rem); filter: blur(2px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+.settle { animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .settle { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }

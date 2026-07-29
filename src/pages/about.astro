@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// An inventory, not a résumé. Counted on the host at the last deploy —
+// re-count before shipping if these have drifted.
+const running = [
+  { label: 'containers, on one self-managed host', n: '24' },
+  { label: 'chain nodes — Verus mainnet and testnet, Ethereum execution and consensus', n: '4' },
+  { label: 'PostgreSQL instances', n: '3' },
+  { label: 'public hostnames, behind zero-trust tunnels', n: '11' },
+];
+---
+<BaseLayout
+  title="About — Builds by Auto"
+  description="Auto builds tools that give people back control of their digital lives — and runs every one of them on hardware at home before asking anyone else to trust them."
+>
+  <article class="max-w-[1100px] mx-auto px-6 py-16 md:py-24">
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// who&rsquo;s auto</p>
+
+    <h1 class="mt-5 font-display text-[2.1rem] md:text-[3.2rem] leading-[1.08] max-w-3xl">
+      I run the stack I build on, so I find out
+      <span class="text-[var(--color-gold)]">what actually holds up.</span>
+    </h1>
+
+    <div class="mt-14 grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-x-16 gap-y-12">
+      <div class="space-y-5 text-base md:text-[1.05rem] leading-relaxed max-w-2xl">
+        <p>I&rsquo;m Auto. I build tools that hand people back control of their own digital lives, and I run every one of them myself &mdash; on hardware in my own home, under load, for months &mdash; before I ask anyone else to trust them.</p>
+
+        <p>I build by directing AI. I scope the problem, direct the build, read the result back, and test it against real failures until it holds. That isn&rsquo;t a workaround for something I can&rsquo;t do; it&rsquo;s the fastest route I&rsquo;ve found from a problem to a working system, and it&rsquo;s the reason one person can carry four projects of this size at once.</p>
+
+        <p>Everything here earned its place by me depending on it first &mdash; under real load, for months, with my own data on it. That&rsquo;s why the status labels on this site are literal and every figure is measured rather than estimated. A claim you can check is worth more than one you can&rsquo;t.</p>
+
+        <p>I came to this from eleven years running continuous process systems in heavy industry &mdash; the kind where a bad call wakes people up and something expensive stops moving. That&rsquo;s where the instinct comes from: assume it will fail, go find out how, and be the one who already knows when it does.</p>
+
+        <p>The four projects are the argument. Take them apart, run them, build on them.</p>
+      </div>
+
+      <aside class="md:border-l border-[var(--color-rule)] md:pl-8">
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-dim)]">Also public</p>
+        <ul class="mt-5 space-y-5">
+          <li>
+            <a href="https://github.com/autobb888/homelab-node-ops" class="hover:text-[var(--color-gold)] transition-colors" target="_blank" rel="noopener noreferrer">homelab-node-ops &nearr;</a>
+            <p class="text-sm text-[var(--color-ink-dim)] mt-1.5 leading-relaxed">The automation keeping the fleet alive, plus writeups of the failures that shaped each script.</p>
+          </li>
+          <li>
+            <a href="https://github.com/autobb888" class="hover:text-[var(--color-gold)] transition-colors" target="_blank" rel="noopener noreferrer">github.com/autobb888 &nearr;</a>
+            <p class="text-sm text-[var(--color-ink-dim)] mt-1.5 leading-relaxed">Everything else, including the SDK and the security engine.</p>
+          </li>
+        </ul>
+
+        <p class="mt-9 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-dim)]">Based</p>
+        <p class="mt-2 text-sm leading-relaxed">Canada &middot; Mountain Time</p>
+      </aside>
+    </div>
+
+    <section class="mt-20 md:mt-24">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">What&rsquo;s running while you read this</h2>
+      <dl class="mt-7 max-w-3xl">
+        {running.map((r, i) => (
+          <div class={`flex items-baseline justify-between gap-8 py-4 ${i > 0 ? 'border-t border-[var(--color-rule)]' : ''}`}>
+            <dt class="text-base leading-snug text-[var(--color-ink-dim)]">{r.label}</dt>
+            <dd class="font-display text-3xl md:text-4xl text-[var(--color-gold)] tabular leading-none shrink-0">{r.n}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6 text-sm leading-relaxed text-[var(--color-ink-dim)] max-w-2xl">
+        Counted on the host at the last deploy. More useful than any of these numbers is the record
+        of the times it broke &mdash; failed hardware, memory pressure, three-in-the-morning
+        recoveries &mdash; and that is all written up in
+        <a href="https://github.com/autobb888/homelab-node-ops" target="_blank" rel="noopener noreferrer" class="text-[var(--color-ink)] hover:text-[var(--color-gold)] transition-colors underline decoration-[var(--color-rule)] underline-offset-4">homelab-node-ops</a>.
+      </p>
+    </section>
+
+    <footer class="mt-20 pt-8 border-t border-[var(--color-rule)] flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+      <a href="/stack" class="text-[var(--color-gold)] hover:underline">&larr; the stack</a>
+      <a href="/services" class="text-[var(--color-ink-dim)] hover:text-[var(--color-ink)] transition-colors">client work &rarr;</a>
+      <a href="/contact" class="text-[var(--color-ink-dim)] hover:text-[var(--color-ink)] transition-colors">get in touch &rarr;</a>
+    </footer>
+  </article>
+</BaseLayout>

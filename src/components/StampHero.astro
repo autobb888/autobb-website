@@ -1,0 +1,78 @@
+---
+// The signature. Computes a real FIX-137 stamp in the visitor's browser for the
+// instant they arrived — no network, no dependencies, pure function of the clock.
+// The work demonstrates itself instead of being described.
+---
+<section class="relative overflow-hidden border-b border-[var(--color-rule)]">
+  <div class="max-w-[1100px] mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">
+      FIX-137 &middot; a moment, named from the sky
+    </p>
+
+    <!-- The fix, in its own notation -->
+    <div class="mt-6 rounded-sm border border-[var(--color-rule)] bg-[var(--color-panel)]/70 p-5 md:p-7">
+      <p
+        id="fix-display"
+        class="font-mono text-[13px] md:text-[17px] leading-relaxed break-all text-[var(--color-ink)] tabular"
+      >
+        <span class="text-[var(--color-ink-dim)]">computing the sky&hellip;</span>
+      </p>
+
+      <!-- Ephemeris -->
+      <dl id="fix-table" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 font-mono text-[12px] md:text-[13px] tabular opacity-0">
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">moon.distance</dt><dd data-f="moonDist">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">moon.illumination</dt><dd data-f="moonIll">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">lunation</dt><dd data-f="lunation">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">sun.lon</dt><dd data-f="sunLon">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">J0437&minus;4715.phase</dt><dd data-f="p1">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">J1909&minus;3744.phase</dt><dd data-f="p2">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">B1937+21.phase</dt><dd data-f="p3">&mdash;</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+          <dt class="text-[var(--color-ink-dim)]">t (TDB s. J2000)</dt><dd data-f="t">&mdash;</dd>
+        </div>
+      </dl>
+
+      <div id="fix-id-row" class="mt-6 pt-4 border-t border-[var(--color-rule)] opacity-0">
+        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-dim)]">stamp id &middot; sha256</p>
+        <p id="fix-id" class="font-mono text-[11px] md:text-[12px] break-all mt-1.5 text-[var(--color-gold)]">&mdash;</p>
+      </div>
+    </div>
+
+    <p class="mt-5 text-sm leading-relaxed text-[var(--color-ink-dim)] max-w-2xl">
+      That named the instant you arrived. It was computed in your browser from a single file
+      with no dependencies and no network call &mdash; so anyone, anywhere, at any later date,
+      recomputes the identical name. It is the smallest of four projects here.
+    </p>
+
+    <!-- The thesis -->
+    <h1 class="mt-16 font-display text-[2.1rem] md:text-[3.4rem] leading-[1.08] max-w-4xl">
+      A personal <span class="text-[var(--color-gold)]">superintelligence in your house</span>
+      &mdash; and an <span class="text-[var(--color-gold)]">economy</span> for it to act in.
+    </h1>
+
+    <p class="mt-8 text-base md:text-lg leading-relaxed max-w-2xl">
+      I&rsquo;m building a personal AI that runs on your own machine, remembers your exact words,
+      and answers only from what you actually said &mdash; and the exchange where it will hire
+      help, buy compute, and pay strangers on your behalf. Four pieces of infrastructure, built to
+      interlock, each usable on its own.
+    </p>
+  </div>
+</section>
+
+<!-- Must stay external + is:inline: the CSP has no 'unsafe-inline'. -->
+<script type="module" src="/hero-stamp.js" is:inline></script>

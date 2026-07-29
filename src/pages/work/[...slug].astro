@@ -4,35 +4,143 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const work = await getCollection('work');
-  return work.map(entry => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+  return work.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+const toneClass = {
+  live: 'border-[var(--color-gold)]/70 text-[var(--color-gold)]',
+  partial: 'border-[var(--color-ink-dim)]/50 text-[var(--color-ink-dim)]',
+  design: 'border-[var(--color-rule)] text-[var(--color-ink-dim)]',
+};
 ---
 <BaseLayout title={`${entry.data.title} — Builds by Auto`} description={entry.data.summary}>
-  <article class="max-w-[720px] mx-auto px-6 py-20">
-    <a href="/#work" class="font-mono text-sm text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors">← back to work</a>
-    <header class="mt-8 mb-12">
-      <h1 class="font-display text-4xl md:text-5xl leading-tight">{entry.data.title}</h1>
-      <p class="text-lg text-[var(--color-ink-muted)] mt-4">{entry.data.summary}</p>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a href={entry.data.liveUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-[var(--color-accent)] hover:underline">{entry.data.liveUrl.replace('https://', '')} ↗</a>
-        <span class="text-[var(--color-rule)]">·</span>
-        <ul class="flex flex-wrap gap-2">
-          {entry.data.stack.map(s => <li class="font-mono text-xs px-2 py-1 bg-[var(--color-rule)]/40 rounded-sm">{s}</li>)}
-        </ul>
+  <article class="max-w-[760px] mx-auto px-6 py-16 md:py-20">
+    <a href="/stack" class="font-mono text-xs text-[var(--color-ink-dim)] hover:text-[var(--color-gold)] transition-colors">&larr; the stack</a>
+
+    <header class="mt-8 mb-14">
+      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-3">
+        <h1 class="font-display text-4xl md:text-6xl leading-[1.05]">{entry.data.title}</h1>
+        <span class={`font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 border rounded-sm ${toneClass[entry.data.statusTone]}`}>
+          {entry.data.status}
+        </span>
       </div>
+      <p class="text-lg md:text-xl text-[var(--color-ink-dim)] mt-5 leading-snug">{entry.data.summary}</p>
+
+      {entry.data.figures.length > 0 && (
+        <dl class="mt-9 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-6 border-y border-[var(--color-rule)]">
+          {entry.data.figures.map(f => (
+            <div>
+              <dt class="font-display text-2xl md:text-3xl text-[var(--color-gold)] tabular leading-none">{f.n}</dt>
+              <dd class="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-ink-dim)] leading-snug">{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {entry.data.liveUrl && (
+          <a href={entry.data.liveUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[var(--color-gold)] hover:underline">{entry.data.liveUrl.replace('https://', '')} &nearr;</a>
+        )}
+        {entry.data.repo && <span class="font-mono text-xs text-[var(--color-ink-dim)]">{entry.data.repo}</span>}
+      </div>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {entry.data.stack.map(s => <li class="font-mono text-[10px] px-2 py-1 border border-[var(--color-rule)] rounded-sm text-[var(--color-ink-dim)]">{s}</li>)}
+      </ul>
     </header>
-    <div class="[&>h2]:font-display [&>h2]:text-2xl [&>h2]:mt-12 [&>h2]:mb-4 [&>p]:text-base [&>p]:leading-relaxed [&>p]:mb-4">
+
+    <div class="prose-fix">
       <Content />
     </div>
-    <footer class="mt-16 pt-8 border-t border-[var(--color-rule)]">
-      <p class="text-sm text-[var(--color-ink-muted)]">Want something like this built for you?</p>
-      <a href="/#contact" class="inline-block mt-3 bg-[var(--color-ink)] text-[var(--color-bg)] px-5 py-2.5 rounded-sm hover:bg-[var(--color-accent)] transition-colors text-sm">Get in touch →</a>
+
+    <footer class="mt-20 pt-8 border-t border-[var(--color-rule)] flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+      <a href="/stack" class="text-[var(--color-gold)] hover:underline">&larr; the stack</a>
+      <a href="/contact" class="text-[var(--color-ink-dim)] hover:text-[var(--color-ink)] transition-colors">get in touch &rarr;</a>
     </footer>
   </article>
 </BaseLayout>
+
+<style is:global>
+  /* Long-form writeups: tables, lists and links all appear in these documents. */
+  .prose-fix > h2 {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.15;
+    margin: 3.25rem 0 1rem;
+  }
+  .prose-fix > h2:first-child { margin-top: 0; }
+  .prose-fix > p { margin: 0 0 1.15rem; line-height: 1.75; }
+  .prose-fix strong { color: var(--color-ink); font-weight: 500; }
+  .prose-fix em { font-style: italic; color: var(--color-ink-dim); }
+
+  .prose-fix a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  }
+  .prose-fix a:hover { text-decoration-color: var(--color-gold); }
+
+  .prose-fix > ul, .prose-fix > ol { margin: 0 0 1.5rem 1.15rem; }
+  .prose-fix > ul { list-style: none; margin-left: 0; }
+  .prose-fix > ul > li { position: relative; padding-left: 1.15rem; margin-bottom: 0.65rem; line-height: 1.7; }
+  .prose-fix > ul > li::before {
+    content: "";
+    position: absolute; left: 0; top: 0.7em;
+    width: 5px; height: 5px;
+    background: var(--color-gold);
+    transform: rotate(45deg);
+  }
+  .prose-fix > ol { list-style: none; counter-reset: step; margin-left: 0; }
+  .prose-fix > ol > li { counter-increment: step; position: relative; padding-left: 2.1rem; margin-bottom: 0.8rem; line-height: 1.7; }
+  .prose-fix > ol > li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute; left: 0; top: 0.15em;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* Ephemeris-style tables: hairlines, mono data, no zebra fill. */
+  .prose-fix table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1.75rem;
+    font-size: 0.86rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-fix thead th {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-gold);
+    text-align: left;
+    padding: 0 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    white-space: nowrap;
+  }
+  .prose-fix tbody td {
+    padding: 0.7rem 1rem 0.7rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 60%, transparent);
+    vertical-align: top;
+    line-height: 1.6;
+    color: var(--color-ink-dim);
+  }
+  .prose-fix tbody td:first-child { color: var(--color-ink); white-space: nowrap; }
+
+  .prose-fix code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-rule) 55%, transparent);
+    padding: 0.12em 0.4em;
+    border-radius: 2px;
+  }
+</style>

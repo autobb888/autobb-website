@@ -14,36 +14,9 @@ const { url, height = '700' } = Astro.props;
   <noscript>
     <div class="p-8 text-center">
       <p class="mb-4">JavaScript is disabled. Book a call directly:</p>
-      <a href={url} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] underline">{url}</a>
+      <a href={url} target="_blank" rel="noopener noreferrer" class="text-[var(--color-gold)] underline">{url}</a>
     </div>
   </noscript>
 </div>
 
-<script>
-  const inject = (root: HTMLElement) => {
-    const iframe = document.createElement('iframe');
-    iframe.src = root.dataset.calUrl!;
-    iframe.title = 'Book a call with Auto';
-    iframe.loading = 'lazy';
-    iframe.style.width = '100%';
-    iframe.style.height = `${root.dataset.calHeight!}px`;
-    iframe.style.border = '0';
-    root.replaceChildren(iframe);
-  };
-
-  const roots = document.querySelectorAll<HTMLElement>('.cal-embed-root');
-  if (roots.length) {
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          inject(entry.target as HTMLElement);
-          obs.unobserve(entry.target);
-        }
-      }, { rootMargin: '200px' });
-      roots.forEach(r => observer.observe(r));
-    } else {
-      roots.forEach(inject);
-    }
-  }
-</script>
+<script src="/cal-embed.js" defer is:inline></script>

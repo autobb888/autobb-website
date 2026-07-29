@@ -8,8 +8,11 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'I build websites and automate everything around them. Custom websites, business automation, and AI integrations.' } = Astro.props;
+const { title, description = 'Four connected projects for taking control of your digital self: open intelligence, private data, and an identity no platform can revoke.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+// Committed asset, regenerated on the host with `npm run og` (the Docker builder
+// image has no fonts, so it cannot rasterise text). A real stamp, not a mockup.
+const ogImage = new URL('/og.png', Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -19,11 +22,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Builds by Auto" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Control your digital self the way you control your body — over a live FIX-137 stamp readout: moon distance, illumination, pulsar phase and a sha256 stamp id." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="min-h-screen flex flex-col">
