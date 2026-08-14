@@ -7,10 +7,15 @@ const stations = [
 ];
 ---
 <div>
-  <ol class="grid grid-cols-1 md:grid-cols-4 gap-px bg-[var(--color-rule)] rounded-sm border border-[var(--color-rule)] overflow-hidden">
+  <ol class="flow grid grid-cols-1 md:grid-cols-4 gap-px bg-[var(--color-rule)] rounded-sm border border-[var(--color-rule)]">
     {stations.map((s, i) => (
-      <li class="bg-[var(--color-panel)] px-5 py-5 md:px-6 md:py-6">
-        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">{s.n}</p>
+      <li class="station relative bg-[var(--color-panel)] px-5 py-5 md:px-6 md:py-6">
+        <div class="flex items-baseline justify-between gap-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">{s.n}</p>
+          {s.local && (
+            <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-dim)]">local</p>
+          )}
+        </div>
         <p class="mt-3 font-display text-xl md:text-2xl leading-snug">{s.line}</p>
         {i < stations.length - 1 && (
           <p class="md:hidden mt-4 font-mono text-[11px] text-[var(--color-ink-dim)]" aria-hidden="true">↓</p>
@@ -28,3 +33,22 @@ const stations = [
     </div>
   </div>
 </div>
+
+<style>
+  @media (min-width: 768px) {
+    .station:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-gold);
+      background: var(--color-ground);
+      line-height: 1;
+      padding: 0.15rem 0.1rem;
+    }
+  }
+</style>
