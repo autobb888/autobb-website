@@ -1,34 +1,28 @@
 ---
-// The wordmark goes to the homepage, which is the forward-looking argument;
-// "The stack" is its own page holding the layered project list. Every "back to
-// the stack" link on the site points at /stack so they all land in the same
-// place, and browser-back behaves because it is a real page, not an anchor.
-// Individual projects are reached from the stack, not from here.
-const links = [
-  { href: '/stack', label: 'The stack' },
-  { href: '/log', label: 'Log' },
-  { href: '/verus', label: 'Verus' },
-  { href: '/services', label: 'Client work' },
-  { href: '/about', label: 'About' },
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const projects = [
+  { href: '/brainbox', label: 'brainbox' },
+  { href: '/junction41', label: 'Junction41' },
+  { href: '/sovguard', label: 'SovGuard' },
+  { href: '/fix137', label: 'FIX-137' },
 ];
 ---
 <header class="sticky top-0 z-40 bg-[var(--color-ground)]/85 backdrop-blur border-b border-[var(--color-rule)]">
-  <div class="max-w-[1100px] mx-auto px-6 py-4 flex items-center justify-between">
+  <div class="max-w-[1100px] mx-auto px-6 py-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
     <a href="/" class="font-display text-xl tracking-tight">Builds by Auto</a>
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm">
-      {links.map(l => <a href={l.href} class="hover:text-[var(--color-gold)] transition-colors">{l.label}</a>)}
+    <nav class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em]">
+      {projects.map(p => (
+        <a
+          href={p.href}
+          class:list={[
+            'transition-colors',
+            here === p.href ? 'text-[var(--color-gold)]' : 'text-[var(--color-ink-dim)] hover:text-[var(--color-gold)]',
+          ]}
+          aria-current={here === p.href ? 'page' : undefined}
+        >
+          {p.label}
+        </a>
+      ))}
     </nav>
-    <a href="/contact" class="hidden md:inline-block bg-[var(--color-ink)] text-[var(--color-ground)] px-4 py-2 text-sm rounded-sm hover:bg-[var(--color-gold)] transition-colors">Get in touch</a>
-    <details class="md:hidden">
-      <summary class="cursor-pointer list-none p-2" aria-label="Open menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </summary>
-      <div class="absolute right-6 top-16 bg-[var(--color-ground)] border border-[var(--color-rule)] rounded-sm p-4 flex flex-col gap-3 min-w-48">
-        {links.map(l => <a href={l.href} class="text-sm">{l.label}</a>)}
-        <a href="/contact" class="bg-[var(--color-ink)] text-[var(--color-ground)] px-4 py-2 text-sm text-center">Get in touch</a>
-      </div>
-    </details>
   </div>
 </header>
-
-<script src="/nav-menu.js" defer is:inline></script>

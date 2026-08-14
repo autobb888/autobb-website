@@ -8,7 +8,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Four connected projects for taking control of your digital self: open intelligence, private data, and an identity no platform can revoke.' } = Astro.props;
+const { title, description = 'Four pieces, one system: a local-first personal AI, the exchange it hires through, the checkpoint between strangers, and a timestamp anyone can recompute.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 // Committed asset, regenerated on the host with `npm run og` (the Docker builder
 // image has no fonts, so it cannot rasterise text). A real stamp, not a mockup.
@@ -30,7 +30,7 @@ const ogImage = new URL('/og.png', Astro.site).toString();
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A personal superintelligence in your house — and an economy for it to act in. Over a live FIX-137 stamp readout: moon distance, illumination, pulsar phase and a sha256 stamp id." />
+    <meta property="og:image:alt" content="Builds by Auto — four pieces, one system. brainbox, Junction41, SovGuard, and FIX-137." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
