@@ -1,0 +1,59 @@
+---
+// Computes a real FIX-137 stamp in the visitor's browser for the instant they
+// arrived — no network, no dependencies, pure function of the clock.
+---
+<section id="stamp" class="max-w-[760px] mx-auto px-6 pt-16 md:pt-20">
+  <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">
+    FIX-137 &middot; a moment, named from the sky
+  </p>
+
+  <div class="mt-6 rounded-sm border border-[var(--color-rule)] bg-[var(--color-panel)]/70 p-5 md:p-7">
+    <p
+      id="fix-display"
+      class="font-mono text-[13px] md:text-[17px] leading-relaxed break-all text-[var(--color-ink)] tabular"
+    >
+      <span class="text-[var(--color-ink-dim)]">computing the sky&hellip;</span>
+    </p>
+
+    <dl id="fix-table" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 font-mono text-[12px] md:text-[13px] tabular opacity-0">
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">moon.distance</dt><dd data-f="moonDist">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">moon.illumination</dt><dd data-f="moonIll">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">lunation</dt><dd data-f="lunation">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">sun.lon</dt><dd data-f="sunLon">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">J0437&minus;4715.phase</dt><dd data-f="p1">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">J1909&minus;3744.phase</dt><dd data-f="p2">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">B1937+21.phase</dt><dd data-f="p3">&mdash;</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[var(--color-rule)]/60 py-1.5">
+        <dt class="text-[var(--color-ink-dim)]">t (TDB s. J2000)</dt><dd data-f="t">&mdash;</dd>
+      </div>
+    </dl>
+
+    <div id="fix-id-row" class="mt-6 pt-4 border-t border-[var(--color-rule)] opacity-0">
+      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-dim)]">stamp id &middot; sha256</p>
+      <p id="fix-id" class="font-mono text-[11px] md:text-[12px] break-all mt-1.5 text-[var(--color-gold)]">&mdash;</p>
+    </div>
+  </div>
+
+  <p class="mt-5 text-sm leading-relaxed text-[var(--color-ink-dim)]">
+    That named the instant you arrived. It was computed in your browser from a single file
+    with no dependencies and no network call &mdash; so anyone, anywhere, at any later date,
+    recomputes the identical name.
+  </p>
+</section>
+
+<!-- Must stay external + is:inline: the CSP has no 'unsafe-inline'. -->
+<script type="module" src="/hero-stamp.js" is:inline></script>

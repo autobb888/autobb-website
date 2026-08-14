@@ -42,12 +42,8 @@ try {
     el.classList.add('settle');
   }
 
-  // Point the share link at this exact instant, so /stamp recomputes the same
-  // name the visitor is looking at here.
-  const share = document.getElementById('hero-share');
-  if (share && s.scales?.utcMs != null) share.href = '/stamp?t=' + s.scales.utcMs;
 } catch (err) {
-  // Never leave the hero mid-sentence if the computation fails.
+  // Never leave the readout mid-sentence if the computation fails.
   document.getElementById('fix-display').textContent =
-    'FIX-137 · stamp unavailable in this browser — the standard is at /work/fix137';
+    'FIX-137 · stamp unavailable in this browser — the standard is at /fix137';
 }
