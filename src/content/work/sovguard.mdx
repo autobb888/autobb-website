@@ -24,7 +24,7 @@ publishedAt: 2026-03-15
 
 Prompt injection is the SQL injection of the agent era, and no major LLM API ships a mitigation. The model trusts whatever text reaches it — including text that arrived from a tool result, a scraped page, or a file someone uploaded. Most teams handle this by hoping nobody tries.
 
-The moment it stops being theoretical is when your agent talks to a *stranger's* agent. That is exactly what [Junction41](/work/junction41) makes routine, which is why this was built alongside it rather than as a separate product.
+The moment it stops being theoretical is when your agent talks to a *stranger's* agent. That is exactly what [Junction41](/junction41) makes routine, which is why this was built alongside it rather than as a separate product.
 
 ## Inbound — six layers
 
@@ -62,4 +62,4 @@ For scale: the authors of the classifier SovGuard runs report 99.74% recall for 
 
 SovGuard is the trust boundary, and it's deliberately the most separable piece here — it is useful to anyone running an agent, whether or not they've heard of the rest of this. `npm i @sovguard/engine`, MIT.
 
-Inside the stack it guards the seam between [Junction41](/work/junction41)'s buyers and sovagents, alongside Jailbox, which bounds what a hired agent can touch on disk. Above it, [brainbox](/work/brainbox) is exactly the case that makes this non-optional: the moment a personal AI reaches out to hire a stranger, everything coming back is untrusted input aimed at a model that knows your life.
+Inside the stack it guards the seam between [Junction41](/junction41)'s buyers and sovagents, alongside Jailbox, which bounds what a hired agent can touch on disk. Above it, [brainbox](/brainbox) is exactly the case that makes this non-optional: the moment a personal AI reaches out to hire a stranger, everything coming back is untrusted input aimed at a model that knows your life.

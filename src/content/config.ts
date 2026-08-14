@@ -5,9 +5,9 @@ import { glob } from 'astro/loaders';
  * Single source of truth for project descriptions.
  *
  * Each field is rendered in exactly one context, so nothing gets described twice:
- *   tagline  → /building        (the one-line "what is this")
- *   summary  → homepage cards + case-study header
- *   body     → /work/<slug>     (the long-form case study)
+ *   tagline  → four-pane window
+ *   summary  → project-page brief
+ *   body     → /<project> writeup
  *
  * Change a description once and it updates everywhere it appears.
  */
@@ -15,9 +15,9 @@ const work = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/work' }),
   schema: z.object({
     title: z.string(),
-    /** One line, shown under the title on /building. */
+    /** One line, shown under the title on the four-pane window. */
     tagline: z.string(),
-    /** One line, shown on homepage cards and atop the case study. */
+    /** One line, shown on the project-page brief. */
     summary: z.string(),
     /**
      * Where the project is going, not where it is — the homepage argues forward,
@@ -41,10 +41,10 @@ const work = defineCollection({
     /**
      * The one action this project is ready for, matched to its maturity: install
      * it, watch it live, or stamp a moment. Rendered as the primary button on the
-     * case study. Omit for a project with no next step to offer yet.
+     * project page. Omit for a project with no next step to offer yet.
      */
     cta: z.object({ label: z.string(), href: z.string() }).optional(),
-    /** Surfaced on the homepage. Everything appears on /building regardless. */
+    /** Unused on the new home; kept so existing frontmatter stays valid. */
     featured: z.boolean().default(false),
     order: z.number(),
     publishedAt: z.coerce.date(),

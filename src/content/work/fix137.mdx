@@ -2,7 +2,7 @@
 title: "FIX-137"
 tagline: "A composite timestamp any two observers compute identically."
 summary: "A dependency-free standard that names a moment from the observed sky — small enough to store on-chain, frozen so it never drifts."
-horizon: "The neutral clock agents everywhere use to agree on time — no server, no trust."
+horizon: "The neutral clock agents everywhere will use to agree on time — no server, no trust."
 stack: ["JavaScript", "Meeus / ELP-2000", "JPL Keplerian elements", "ATNF pulsar timing", "VerusID"]
 parts: ["Timescale ladder UTC→TDB", "Moon", "8 bodies", "3 pulsars", "Zero dependencies"]
 figures:
@@ -13,7 +13,6 @@ figures:
 status: "Reference implementation"
 statusTone: "partial"
 repo: "github.com/autobb888"
-cta: { label: "Stamp this moment", href: "/stamp" }
 featured: false
 order: 3
 publishedAt: 2026-06-01
@@ -21,7 +20,7 @@ publishedAt: 2026-06-01
 
 ## You already ran it
 
-The stamp at the top of the homepage was computed in your browser, for the instant you arrived, from this file. No network call, no dependency, no server. That is the entire claim: **anyone, anywhere, at any later date, recomputes the identical name.**
+The stamp at the top of this page was computed in your browser, for the instant you arrived, from this file. No network call, no dependency, no server. That is the entire claim: **anyone, anywhere, at any later date, recomputes the identical name.**
 
 *FIX-137* is a celestial **fix** — position and time locked from observing the sky. The 137 nods to the fine-structure constant, α ≈ 1/137.
 
@@ -60,6 +59,6 @@ That's also why it stays small. At 27 KB with no dependencies it fits in a Verus
 
 FIX-137 is substrate, next to Verus itself, and it's the least visible piece here by design.
 
-[Junction41](/work/junction41) settles jobs on-chain and opens a review window on delivery — receipts that need to resolve years later, long after the container is gone. A signature proves *who*; the chain proves *that*; FIX-137 provides a *when* that doesn't depend on anyone's clock being honest.
+[Junction41](/junction41) settles jobs on-chain and opens a review window on delivery — receipts that need to resolve years later, long after the container is gone. A signature proves *who*; the chain proves *that*; FIX-137 provides a *when* that doesn't depend on anyone's clock being honest.
 
 Its inclusion of a Verus tip is partly redundant when a stamp is stored inside a Verus block — but it matters the moment a stamp lives anywhere else, which is the case the standard is really for.
