@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+
+// The stack IS the project list. Each project is described exactly once, inside
+// the layer it occupies — no separate cards restating the same four things.
+//
+// Laid out as a window: one outer frame, four panes, hairline mullions between
+// them. Reading order (top-left → bottom-right) is the descent through the
+// stack, so the layering survives without a vertical column you have to scroll.
+const work = await getCollection('work');
+const byId = Object.fromEntries(work.map(w => [w.id, w]));
+
+const panes = [
+  { layer: 'Application', note: 'What a person actually uses.', id: 'brainbox' },
+  { layer: 'Exchange', note: 'Where labor, compute and data get bought and sold.', id: 'junction41' },
+  { layer: 'Trust boundary', note: 'Everything crossing between strangers gets checked.', id: 'sovguard' },
+  { layer: 'Substrate', note: 'The parts that must outlive the software.', id: 'fix137' },
+];
+
+// Real parts of the stack that aren't mine to claim as projects, so they sit
+// outside the frame rather than taking a pane.
+const supporting = [
+  {
+    name: 'Jailbox',
+    detail: 'Three-wall sandbox — gVisor, Docker, bubblewrap — with tamper-evident audit logs. Ships as part of Junction41.',
+  },
+  {
+    name: 'Verus',
+    detail: 'Identity, signatures, payment and storage as chain-level primitives rather than contracts. Not mine — the ground everything else stands on.',
+  },
+];
+
+const toneClass = {
+  live: 'border-[var(--color-gold)]/70 text-[var(--color-gold)]',
+  partial: 'border-[var(--color-ink-dim)]/50 text-[var(--color-ink-dim)]',
+  design: 'border-[var(--color-rule)] text-[var(--color-ink-dim)]',
+};
+---
+<section id="projects" class="max-w-[1100px] mx-auto px-6 py-16 md:py-20 scroll-mt-8">
+  <h2 class="sr-only">Four pieces</h2>
+
+  <!-- The window. gap-px over a rule-coloured background paints the mullions,
+       so adjacent panes share one hairline instead of doubling up on borders. -->
+  <div class="rounded-sm border border-[var(--color-rule)] overflow-hidden bg-[var(--color-rule)] grid md:grid-cols-2 gap-px">
+    {panes.map(p => (
+      <article class="pane group relative bg-[var(--color-ground)] px-6 py-6 md:px-7 md:py-7 transition-colors duration-200 hover:bg-[var(--color-panel)]">
+        <div class="flex items-baseline justify-between gap-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">{p.layer}</p>
+          <span class={`font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border rounded-sm whitespace-nowrap ${toneClass[byId[p.id].data.statusTone]}`}>
+            {byId[p.id].data.status}
+          </span>
+        </div>
+
+        <h3 class="mt-3 font-display text-2xl md:text-3xl">
+          <a href={`/${p.id}`} class="pane-link transition-colors duration-200 group-hover:text-[var(--color-gold)]">
+            {byId[p.id].data.title}
+          </a>
+        </h3>
+
+        <p class="mt-2.5 text-base leading-snug">{byId[p.id].data.tagline}</p>
+        <p class="mt-2 text-xs leading-snug text-[var(--color-ink-dim)]">{p.note}</p>
+
+        {byId[p.id].data.figures.length > 0 && (
+          <dl class="mt-6 grid grid-cols-2 gap-x-5 gap-y-4">
+            {byId[p.id].data.figures.map(f => (
+              <div>
+                <dt class="font-display text-xl md:text-2xl text-[var(--color-gold)] tabular leading-none">{f.n}</dt>
+                <dd class="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-ink-dim)] leading-snug">{f.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div class="mt-6 pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[11px]">
+          {/* Not a link — the whole pane is. This is the affordance that says so. */}
+          <span class="text-[var(--color-ink)] transition-colors duration-200 group-hover:text-[var(--color-gold)]">
+            open <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+          </span>
+          {byId[p.id].data.liveUrl && (
+            <a href={byId[p.id].data.liveUrl} class="relative z-10 text-[var(--color-ink-dim)] hover:text-[var(--color-gold)] transition-colors">
+              {byId[p.id].data.liveUrl!.replace('https://', '')} &nearr;
+            </a>
+          )}
+          {byId[p.id].data.repo && <span class="text-[var(--color-ink-dim)]">{byId[p.id].data.repo}</span>}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-2 gap-x-8 gap-y-6">
+    {supporting.map(s => (
+      <div class="rounded-sm border border-dashed border-[var(--color-rule)] px-5 py-4">
+        <p class="font-display text-lg text-[var(--color-ink-dim)]">{s.name}</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-dim)]">{s.detail}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Whole-pane link. One real anchor (on the title) whose ::after covers the
+     pane, so keyboard users get a single sensible tab stop, not a duplicate. */
+  .pane { cursor: pointer; }
+  .pane-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  /* Links that must stay clickable sit above that overlay via `relative z-10`. */
+  .pane:has(.pane-link:focus-visible) {
+    outline: 2px solid var(--color-gold);
+    outline-offset: -2px;
+  }
+  .pane-link:focus-visible { outline: none; }
+</style>

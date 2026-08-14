@@ -1,0 +1,30 @@
+---
+const stations = [
+  { n: '01', name: 'brainbox', line: 'you talk to brainbox', local: true },
+  { n: '02', name: 'Junction41', line: 'it hires through Junction41', local: false },
+  { n: '03', name: 'SovGuard', line: 'SovGuard checks the strangers', local: false },
+  { n: '04', name: 'FIX-137', line: 'FIX-137 names the moment', local: false },
+];
+---
+<div>
+  <ol class="grid grid-cols-1 md:grid-cols-4 gap-px bg-[var(--color-rule)] rounded-sm border border-[var(--color-rule)] overflow-hidden">
+    {stations.map((s, i) => (
+      <li class="bg-[var(--color-panel)] px-5 py-5 md:px-6 md:py-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">{s.n}</p>
+        <p class="mt-3 font-display text-xl md:text-2xl leading-snug">{s.line}</p>
+        {i < stations.length - 1 && (
+          <p class="md:hidden mt-4 font-mono text-[11px] text-[var(--color-ink-dim)]" aria-hidden="true">↓</p>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  <div class="mt-px grid grid-cols-1 md:grid-cols-4">
+    <div class="hidden md:block"></div>
+    <div class="md:col-span-3 border-t-2 border-[var(--color-gold)]/70 px-1 pt-3">
+      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-gold)]">
+        Verus · identity · payment · receipt
+      </p>
+    </div>
+  </div>
+</div>

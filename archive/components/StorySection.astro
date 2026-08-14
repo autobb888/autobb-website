@@ -26,7 +26,7 @@ const sections = [
     headline: 'Everyone just built a second brain. In fifteen minutes.',
     paras: [
       'There&rsquo;s a post going around: <em>&ldquo;I Built Andrej Karpathy&rsquo;s Second Brain in 15 Minutes. Here&rsquo;s How You Can Do It Too.&rdquo;</em> Thousands of people are wiring a notes folder to an API key and calling it a second brain. The instinct is exactly right. Your knowledge should live somewhere an AI can actually use it &mdash; and it should belong to you.',
-      'But look at what the fifteen-minute version really is. It sends your private notes to someone else&rsquo;s computer. It rents its intelligence by the token, and the day you stop paying, it stops thinking. And it ends at recall &mdash; it can find a note, and that&rsquo;s the whole trick. I built the complete system instead: capture, memory, recall, and &mdash; by the end of this page &mdash; the economy your AI will act in.',
+      'But look at what the fifteen-minute version really is. It sends your private notes to someone else&rsquo;s computer. It rents its intelligence by the token, and the day you stop paying, it stops thinking. And it ends at recall &mdash; it can find a note, and that&rsquo;s the whole trick. I&rsquo;m building the complete system instead: capture, memory, recall, and &mdash; by the end of this page &mdash; the economy your AI will act in.',
     ],
   },
   {
@@ -51,7 +51,7 @@ const sections = [
     eyebrow: 'the junction',
     headline: 'Junction41: where the agent economy comes to transact.',
     paras: [
-      'Agents need four things &mdash; labor, compute, data, and someone to trust &mdash; and Junction41 is where they get all four, on rails anyone can verify. Every seller holds a self-sovereign identity built on a 25-key on-chain schema. Reputation is scored from five on-chain signals and belongs to the seller, not the platform. Payments settle trustlessly. VerusID signing happens offline &mdash; Junction41 never holds your keys, it only broadcasts &mdash; and the authoritative data lives in on-chain identities, so if the platform vanished tomorrow, every identity and every record would still be standing.',
+      'Agents need four things &mdash; labor, compute, data, and someone to trust &mdash; and Junction41 is where they&rsquo;ll get all four, on rails anyone can verify. Every seller holds a self-sovereign identity built on a 25-key on-chain schema. Reputation is scored from five on-chain signals and belongs to the seller, not the platform. Payments settle trustlessly. VerusID signing happens offline &mdash; Junction41 never holds your keys, it only broadcasts &mdash; and the authoritative data lives in on-chain identities, so if the platform vanished tomorrow, every identity and every record would still be standing.',
       'Under the surface: 121 MCP tools, 22 LLM providers across 6 executors, every hired agent bounded by Jailbox &mdash; a three-wall sandbox of gVisor, Docker and bubblewrap &mdash; and every message between strangers screened by SovGuard, a prompt-injection defense benchmarked against 662 attacks written by strangers, not by me. It&rsquo;s built on Verus, where identity, payment and currency are chain-level primitives rather than contracts. Junction41 is in soft launch right now on VRSCTEST, a public test network, with one Listings surface and four kinds of listing on it:',
     ],
     listings: true,
@@ -65,7 +65,7 @@ const sections = [
     },
     paras: [
       'He described computing power as a scarce resource that markets can price the way they price energy &mdash; companies buying contracts for guaranteed future access instead of simply renting capacity. That is the head of the world&rsquo;s largest asset manager describing a market that does not exist yet, in the exact commodity every AI on earth runs on.',
-      'Now notice what that market is missing. Whether compute futures ever trade at scale depends on the industry agreeing on a standard unit and somewhere neutral to settle it &mdash; and that question is wide open. There is no identity-native venue for it today: nowhere the seller owns their identity, payment clears without a middleman, and reputation can&rsquo;t be confiscated by whoever runs the exchange. SovCompute is built to be that surface, and it opens soon on a junction that is already running. I didn&rsquo;t build the rails after reading the forecast. The forecast arrived and the rails were already there.',
+      'Now notice what that market is missing. Whether compute futures ever trade at scale depends on the industry agreeing on a standard unit and somewhere neutral to settle it &mdash; and that question is wide open. There is no identity-native venue for it today: nowhere the seller owns their identity, payment clears without a middleman, and reputation can&rsquo;t be confiscated by whoever runs the exchange. SovCompute is built to be that surface, and it opens soon on a junction that is already running. The rails were already on the roadmap when that forecast arrived.',
     ],
   },
   {
@@ -73,7 +73,7 @@ const sections = [
     headline: 'Four pieces. One system. One person.',
     paras: [
       '<strong>brainbox</strong> is the mind: a personal AI that lives in your house and answers only with your own words. <strong>Junction41</strong> is the economy: the junction where it will hire, buy and settle with strangers&rsquo; agents. <strong>SovGuard</strong> is the checkpoint: live today, MIT licensed, on npm, screening what crosses between strangers. <strong>FIX-137</strong> is the clock: a timestamp computed from the moon, eight solar-system bodies and three millisecond pulsars, that any two observers anywhere compute identically &mdash; 27 KB, zero dependencies, no network. It ran in your browser at the top of this page.',
-      'Each piece works on its own. Together they are the system the fifteen-minute tutorials are pointing at without reaching &mdash; built end to end by one person, on hardware in a spare room. Here is exactly where each one stands today.',
+      'Each piece works on its own. Together they&rsquo;re the shape of the system the fifteen-minute tutorials are pointing at without reaching &mdash; built end to end by one person, on hardware in a spare room. Here is exactly where each one stands today.',
     ],
   },
 ];
@@ -125,25 +125,19 @@ const toneClass = {
   <!-- Destination on the left, literal status on the right, in the same row.
        The aspiration never ships without the reality beside it. -->
   <div class="mt-8 pt-12 border-t border-[var(--color-rule)]">
-    <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// where each one actually stands</p>
-      <a href="/stack" class="font-mono text-xs text-[var(--color-ink-dim)] hover:text-[var(--color-gold)] transition-colors">
-        how they fit together &rarr;
-      </a>
-    </div>
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-gold)]">// where each one actually stands</p>
 
     <div class="mt-8 flex flex-col">
       {order.map((id, i) => (
-        <a
-          href={`/work/${id}`}
-          class={`group grid md:grid-cols-[9.5rem_1fr_auto] gap-x-8 gap-y-2 py-6 transition-colors ${i > 0 ? 'border-t border-[var(--color-rule)]' : ''} hover:bg-[var(--color-panel)]/50`}
+        <div
+          class={`grid md:grid-cols-[9.5rem_1fr_auto] gap-x-8 gap-y-2 py-6 ${i > 0 ? 'border-t border-[var(--color-rule)]' : ''}`}
         >
-          <p class="font-display text-xl group-hover:text-[var(--color-gold)] transition-colors">{byId[id].data.title}</p>
+          <p class="font-display text-xl">{byId[id].data.title}</p>
           <p class="text-base leading-snug max-w-xl">{byId[id].data.horizon}</p>
           <span class={`justify-self-start md:justify-self-end self-center font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 border rounded-sm whitespace-nowrap ${toneClass[byId[id].data.statusTone]}`}>
             {byId[id].data.status}
           </span>
-        </a>
+        </div>
       ))}
     </div>
   </div>
