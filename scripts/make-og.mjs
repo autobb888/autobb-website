@@ -58,8 +58,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="72" y="94" font-family="${MONO}" font-size="21" fill="${C.gold}" letter-spacing="4.5">BUILDS BY AUTO</text>
   <text x="1128" y="94" font-family="${MONO}" font-size="21" fill="${C.dim}" text-anchor="end">autobb.app</text>
 
-  <text x="72" y="202" font-family="${MONO}" font-size="47" fill="${C.ink}" xml:space="preserve">A <tspan fill="${C.gold}">superintelligence</tspan> in your house,</text>
-  <text x="72" y="262" font-family="${MONO}" font-size="47" fill="${C.ink}" xml:space="preserve">and an <tspan fill="${C.gold}">economy</tspan> for it to act in.</text>
+  <text x="72" y="202" font-family="${MONO}" font-size="22" fill="${C.gold}" letter-spacing="4.5">// THE STACK</text>
+  <text x="72" y="262" font-family="${MONO}" font-size="36" fill="${C.ink}" xml:space="preserve">brainbox <tspan fill="${C.gold}">&#183;</tspan> Junction41 <tspan fill="${C.gold}">&#183;</tspan> SovGuard <tspan fill="${C.gold}">&#183;</tspan> FIX-137</text>
 
   <rect x="72" y="314" width="1056" height="196" fill="${C.panel}" stroke="${C.rule}" stroke-width="1"/>
   ${row(rows[0][0], rows[0][1], 358)}
@@ -68,11 +68,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <line x1="104" y1="462" x2="1096" y2="462" stroke="${C.rule}" stroke-width="1"/>
   <text x="104" y="492" font-family="${MONO}" font-size="17" fill="${C.gold}">${esc(r.id)}</text>
 
-  <text x="72" y="542" font-family="${MONO}" font-size="16" fill="${C.dim}">A real FIX-137 stamp. No network, no dependencies &#8212; anyone recomputes it offline.</text>
-
-  <!-- xml:space="preserve": librsvg collapses whitespace at tspan boundaries otherwise,
-       and the separators end up jammed against the words. -->
-  <text x="72" y="588" font-family="${MONO}" font-size="22" fill="${C.dim}" xml:space="preserve">brainbox <tspan fill="${C.gold}">&#183;</tspan> Junction41 <tspan fill="${C.gold}">&#183;</tspan> SovGuard <tspan fill="${C.gold}">&#183;</tspan> FIX-137</text>
+  <text x="72" y="562" font-family="${MONO}" font-size="16" fill="${C.dim}">A real FIX-137 stamp. No network, no dependencies &#8212; anyone recomputes it offline.</text>
 </svg>`;
 
 const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
