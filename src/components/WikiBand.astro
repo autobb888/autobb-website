@@ -1,0 +1,26 @@
+---
+const wiki = 'https://wiki.autobb.app';
+---
+<section class="border-t border-[var(--color-rule)]">
+  <div class="max-w-[1100px] mx-auto px-6 py-14 md:py-16 grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+    <div class="max-w-xl">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">// the wiki</p>
+      <h2 class="mt-3 font-display text-2xl md:text-[1.9rem] leading-[1.15]">The protocol everything here stands on.</h2>
+      <p class="mt-3 text-base leading-relaxed text-[var(--color-ink-dim)]">
+        Verus is not mine. The wiki is the full guide to it &mdash; VerusID, the CLI, protocol-level
+        DeFi, and how agents use the chain.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-2 md:items-end md:justify-self-end">
+      <a
+        href={wiki}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 font-mono text-sm px-5 py-2.5 rounded-sm border border-[var(--color-gold)] text-[var(--color-gold)] font-medium hover:bg-[var(--color-gold)] hover:text-[var(--color-ground)] transition-colors"
+      >
+        wiki.autobb.app <span aria-hidden="true">&nearr;</span>
+      </a>
+    </div>
+  </div>
+</section>
