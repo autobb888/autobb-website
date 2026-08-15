@@ -1,7 +1,7 @@
 ---
 title: "FIX-137"
 tagline: "A composite timestamp any two observers compute identically."
-summary: "A dependency-free standard that names a moment from the observed sky — small enough to store on-chain, frozen so it never drifts."
+summary: "A dependency-free standard that names a moment from the observed sky. The implementation lives in a VerusID contentmultimap — protocol-protected, public, reconstructable — and stamped content can live on-chain beside it."
 horizon: "The neutral clock agents everywhere will use to agree on time — no server, no trust."
 stack: ["JavaScript", "Meeus / ELP-2000", "JPL Keplerian elements", "ATNF pulsar timing", "VerusID"]
 parts: ["Timescale ladder UTC→TDB", "Moon", "8 bodies", "3 pulsars", "Zero dependencies"]
@@ -53,7 +53,19 @@ Validated against known references: the Earth row reproduces the sun's longitude
 
 A timestamp is a claim about *when*, and every ordinary timestamp asks you to trust something: a server's clock, an authority's signature, a chain that has to still exist. The sky is the one reference nobody administers. Two parties who agree on the models and disagree about everything else still compute the same name.
 
-That's also why it stays small. At 27 KB with no dependencies it fits in a VerusID `contentmultimap` — the stamp lives on-chain beside the thing it timestamps, rather than pointing at a service that has to survive.
+That's also why it stays small. At 27 KB with no dependencies it can travel with the thing it timestamps, rather than pointing at a service that has to survive.
+
+## Where the implementation lives
+
+The file that computed the stamp at the top of this page is not supposed to live on a server. It lives in a VerusID `contentmultimap` — a named map of content the identity itself carries on-chain. That map is a protocol primitive, not a contract and not a file on somebody's host.
+
+That distinction is the point:
+
+- **Protocol-protected.** Writing to that map means controlling the identity. There is no package registry to hijack, no admin who can silently ship a different ephemeris, no host to take down. The identity's keys are the only write path, and Verus enforces that at the protocol, not in application code.
+- **Anyone can reconstruct it.** The contentmap is public. Grep the identity, pull the file, run it. Two people who do that get the same function, so they get the same name for the same instant. If this website disappeared tomorrow, the standard would still be the file in the identity.
+- **Stamped content can live on-chain too.** A memory, a receipt, a note — whatever needs a *when* — can sit in the same kind of map, or any other on-chain slot, with a FIX-137 envelope beside it. The implementation and the stamped record are the same class of object: content an identity owns, that anyone can read back.
+
+The implementation is the function. The envelope is `{ id, name, witness }`. The content is whatever you attached it to. All three can live in identities. None of them need this site.
 
 ## Where it sits in the stack
 
