@@ -15,7 +15,8 @@ export default defineConfig({
   redirects: {
     '/stack': '/',
     '/stamp': '/fix137',
-    '/work/brainbox': '/brainbox',
+    '/brainbox': '/next',
+    '/work/brainbox': '/next',
     '/work/junction41': '/junction41',
     '/work/sovguard': '/sovguard',
     '/work/fix137': '/fix137',

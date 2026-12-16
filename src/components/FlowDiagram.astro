@@ -1,56 +1,70 @@
 ---
 // A small star chart, not a hero graphic.
 // Empty stars, floating names, a few words of what each is.
-// brainbox is the bright one. FIX-137 hangs off it. SovGuard is a star on the wire.
+// The bright one is unnamed for now (???). FIX-137 hangs off it. SovGuard is a star on the wire.
+// The other ??? is a hollow mark with no line to anything.
 // Mobile gets the same topology in a taller, tighter viewBox so the type stays readable.
 ---
 <figure class="constellation" aria-labelledby="constellation-title">
   <p id="constellation-title" class="sr-only">
-    brainbox at the centre: a personal AI you own. FIX-137 hangs off it to stamp a memory or an idea.
-    A wire runs from brainbox to Junction41, where agents hire and settle; SovGuard sits on that wire
-    and checks the strangers. Verus is the ground under Junction41.
+    An unnamed star at the centre, coming soon. FIX-137 hangs off it to stamp a memory or an idea.
+    A wire runs from it to Junction41, where agents hire and settle; SovGuard sits on that wire
+    and checks the strangers. Verus is the ground under Junction41. A second unnamed mark sits beside them, also coming soon.
   </p>
 
   <!-- Phone: same constellation, stacked so labels stay readable. -->
-  <svg
-    viewBox="0 0 360 250"
-    class="w-full md:hidden"
-    role="presentation"
-    aria-hidden="true"
-  >
+  <svg viewBox="0 0 380 250" class="w-full md:hidden">
     <g fill="#C8A34A" opacity="0.35">
       <circle cx="18" cy="16" r="0.7" />
-      <circle cx="340" cy="22" r="0.8" />
+      <circle cx="360" cy="22" r="0.8" />
       <circle cx="28" cy="230" r="0.6" />
-      <circle cx="330" cy="220" r="0.7" />
-      <circle cx="180" cy="12" r="0.5" />
+      <circle cx="350" cy="220" r="0.7" />
+      <circle cx="190" cy="12" r="0.5" />
     </g>
 
-    <path d="M 86 108 L 58 48" fill="none" stroke="#7E8AA3" stroke-width="0.9" />
-    <path d="M 108 128 L 188 128" fill="none" stroke="#C8A34A" stroke-width="0.9" opacity="0.9" />
-    <path d="M 108 134 L 188 134" fill="none" stroke="#C8A34A" stroke-width="0.7" opacity="0.45" />
-    <path d="M 212 128 L 292 128" fill="none" stroke="#C8A34A" stroke-width="0.9" opacity="0.9" />
-    <path d="M 212 134 L 292 134" fill="none" stroke="#C8A34A" stroke-width="0.7" opacity="0.45" />
+    <path d="M 148 104 L 112 44" fill="none" stroke="#7E8AA3" stroke-width="0.9" />
+    <path d="M 146 124 L 214 124" fill="none" stroke="#C8A34A" stroke-width="0.9" opacity="0.9" />
+    <path d="M 146 130 L 214 130" fill="none" stroke="#C8A34A" stroke-width="0.7" opacity="0.45" />
+    <path d="M 238 124 L 306 124" fill="none" stroke="#C8A34A" stroke-width="0.9" opacity="0.9" />
+    <path d="M 238 130 L 306 130" fill="none" stroke="#C8A34A" stroke-width="0.7" opacity="0.45" />
 
-    <circle cx="52" cy="42" r="3.4" fill="#E9E4D6" />
-    <circle cx="96" cy="131" r="5.4" fill="#C8A34A" />
-    <circle cx="200" cy="131" r="2.8" fill="#C8A34A" />
-    <circle cx="304" cy="131" r="4.4" fill="#E9E4D6" />
+    <a href="/fix137" aria-label="FIX-137">
+      <circle class="hit" cx="150" cy="40" r="22" fill="transparent" />
+      <circle class="body" cx="104" cy="38" r="3.4" fill="#E9E4D6" />
+      <text class="name" x="118" y="34" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="13">FIX-137</text>
+      <text class="blurb" x="118" y="48" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">stamps a memory</text>
+    </a>
 
-    <text x="66" y="36" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="13">FIX-137</text>
-    <text x="66" y="50" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">stamps a memory</text>
+    <a href="/next" aria-label="???, coming soon">
+      <circle class="hit" cx="36" cy="134" r="28" fill="transparent" />
+      <circle class="ghost" cx="36" cy="150" r="3.2" fill="none" stroke="#7E8AA3" stroke-width="0.9" />
+      <text class="name" x="36" y="122" text-anchor="middle" fill="#7E8AA3" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="13">???</text>
+      <text class="blurb" x="36" y="134" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="8">coming soon</text>
+    </a>
 
-    <text x="96" y="164" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="14">brainbox</text>
-    <text x="96" y="178" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">a personal AI you own</text>
+    <a href="/next" aria-label="???, coming soon">
+      <circle class="hit" cx="132" cy="150" r="28" fill="transparent" />
+      <circle class="body" cx="132" cy="128" r="5.4" fill="#C8A34A" />
+      <text class="name" x="132" y="160" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="14">???</text>
+      <text class="blurb" x="132" y="174" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">coming soon</text>
+    </a>
 
-    <text x="200" y="104" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="12">SovGuard</text>
-    <text x="200" y="116" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">on the wire</text>
+    <a href="/sovguard" aria-label="SovGuard">
+      <circle class="hit" cx="226" cy="108" r="24" fill="transparent" />
+      <circle class="body" cx="226" cy="128" r="2.8" fill="#C8A34A" />
+      <text class="name" x="226" y="100" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="12">SovGuard</text>
+      <text class="blurb" x="226" y="112" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">on the wire</text>
+    </a>
 
-    <text x="304" y="164" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="13">Junction41</text>
-    <text x="304" y="178" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">agents hire and settle</text>
+    <a href="/junction41" aria-label="Junction41">
+      <circle class="hit" cx="318" cy="150" r="28" fill="transparent" />
+      <circle class="body" cx="318" cy="128" r="4.4" fill="#E9E4D6" />
+      <text class="name" x="318" y="160" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="13">Junction41</text>
+      <text class="blurb" x="318" y="174" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9">agents hire and settle</text>
+    </a>
 
     <text
-      x="180"
+      x="226"
       y="228"
       text-anchor="middle"
       fill="#C8A34A"
@@ -61,12 +75,7 @@
   </svg>
 
   <!-- Desktop -->
-  <svg
-    viewBox="0 0 920 200"
-    class="hidden md:block w-full max-h-[200px]"
-    role="presentation"
-    aria-hidden="true"
-  >
+  <svg viewBox="0 0 920 200" class="hidden md:block w-full max-h-[200px]">
     <g fill="#C8A34A" opacity="0.35">
       <circle cx="36" cy="22" r="0.8" />
       <circle cx="90" cy="70" r="0.6" />
@@ -91,22 +100,40 @@
     <path d="M 512 118 L 698 118" fill="none" stroke="#C8A34A" stroke-width="0.85" opacity="0.9" />
     <path d="M 512 126 L 698 126" fill="none" stroke="#C8A34A" stroke-width="0.7" opacity="0.45" />
 
-    <circle cx="180" cy="42" r="3.2" fill="#E9E4D6" />
-    <circle cx="286" cy="122" r="5.5" fill="#C8A34A" />
-    <circle cx="500" cy="122" r="2.6" fill="#C8A34A" />
-    <circle cx="714" cy="122" r="4.4" fill="#E9E4D6" />
+    <a href="/fix137" aria-label="FIX-137">
+      <circle class="hit" cx="250" cy="42" r="36" fill="transparent" />
+      <circle class="body" cx="180" cy="42" r="3.2" fill="#E9E4D6" />
+      <text class="name" x="194" y="36" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="15">FIX-137</text>
+      <text class="blurb" x="194" y="52" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">stamps a memory or an idea</text>
+    </a>
 
-    <text x="194" y="36" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="15">FIX-137</text>
-    <text x="194" y="52" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">stamps a memory or an idea</text>
+    <a href="/next" aria-label="???, coming soon">
+      <circle class="hit" cx="62" cy="142" r="30" fill="transparent" />
+      <circle class="ghost" cx="62" cy="164" r="3.2" fill="none" stroke="#7E8AA3" stroke-width="0.9" />
+      <text class="name" x="62" y="132" text-anchor="middle" fill="#7E8AA3" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="15">???</text>
+      <text class="blurb" x="62" y="146" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">coming soon</text>
+    </a>
 
-    <text x="286" y="154" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="16">brainbox</text>
-    <text x="286" y="170" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">a personal AI you own</text>
+    <a href="/next" aria-label="???, coming soon">
+      <circle class="hit" cx="286" cy="148" r="32" fill="transparent" />
+      <circle class="body" cx="286" cy="122" r="5.5" fill="#C8A34A" />
+      <text class="name" x="286" y="154" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="16">???</text>
+      <text class="blurb" x="286" y="170" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">coming soon</text>
+    </a>
 
-    <text x="500" y="96" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="14">SovGuard</text>
-    <text x="500" y="110" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">checks strangers on the wire</text>
+    <a href="/sovguard" aria-label="SovGuard">
+      <circle class="hit" cx="500" cy="100" r="28" fill="transparent" />
+      <circle class="body" cx="500" cy="122" r="2.6" fill="#C8A34A" />
+      <text class="name" x="500" y="96" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="14">SovGuard</text>
+      <text class="blurb" x="500" y="110" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">checks strangers on the wire</text>
+    </a>
 
-    <text x="714" y="154" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="15">Junction41</text>
-    <text x="714" y="170" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">where agents hire and settle</text>
+    <a href="/junction41" aria-label="Junction41">
+      <circle class="hit" cx="714" cy="148" r="36" fill="transparent" />
+      <circle class="body" cx="714" cy="122" r="4.4" fill="#E9E4D6" />
+      <text class="name" x="714" y="154" text-anchor="middle" fill="#E9E4D6" font-family="Instrument Serif, ui-serif, Georgia, serif" font-size="15">Junction41</text>
+      <text class="blurb" x="714" y="170" text-anchor="middle" fill="#7E8AA3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">where agents hire and settle</text>
+    </a>
 
     <text
       x="714"
@@ -119,3 +146,24 @@
     >VERUS · IDENTITY · PAYMENT · RECEIPT</text>
   </svg>
 </figure>
+
+<style>
+  .constellation a {
+    cursor: pointer;
+  }
+  .constellation a:hover .name,
+  .constellation a:hover .blurb,
+  .constellation a:focus-visible .name,
+  .constellation a:focus-visible .blurb,
+  .constellation a:hover .body,
+  .constellation a:focus-visible .body {
+    fill: #C8A34A;
+  }
+  .constellation a:hover .ghost,
+  .constellation a:focus-visible .ghost {
+    stroke: #C8A34A;
+  }
+  .constellation a:focus-visible {
+    outline: none;
+  }
+</style>

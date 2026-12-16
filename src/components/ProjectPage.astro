@@ -11,7 +11,7 @@ interface Props {
 const { entry, Content } = Astro.props;
 const stamped = entry.id === 'fix137';
 
-const family = ['brainbox', 'junction41', 'sovguard', 'fix137'] as const;
+const family = ['next', 'junction41', 'sovguard', 'fix137'] as const;
 const work = await getCollection('work');
 const byId = Object.fromEntries(work.map(w => [w.id, w]));
 const others = family.filter(id => id !== entry.id);

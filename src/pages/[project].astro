@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import ProjectPage from '../components/ProjectPage.astro';
 
 export async function getStaticPaths() {
-  const allowed = new Set(['brainbox', 'junction41', 'sovguard', 'fix137']);
+  const allowed = new Set(['junction41', 'sovguard', 'fix137']);
   const work = await getCollection('work');
   return work
     .filter(entry => allowed.has(entry.id))

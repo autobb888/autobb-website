@@ -59,7 +59,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="1128" y="94" font-family="${MONO}" font-size="21" fill="${C.dim}" text-anchor="end">autobb.app</text>
 
   <text x="72" y="202" font-family="${MONO}" font-size="22" fill="${C.gold}" letter-spacing="4.5">// THE STACK</text>
-  <text x="72" y="262" font-family="${MONO}" font-size="36" fill="${C.ink}" xml:space="preserve">brainbox <tspan fill="${C.gold}">&#183;</tspan> Junction41 <tspan fill="${C.gold}">&#183;</tspan> SovGuard <tspan fill="${C.gold}">&#183;</tspan> FIX-137</text>
+  <text x="72" y="262" font-family="${MONO}" font-size="36" fill="${C.ink}" xml:space="preserve">??? <tspan fill="${C.gold}">&#183;</tspan> Junction41 <tspan fill="${C.gold}">&#183;</tspan> SovGuard <tspan fill="${C.gold}">&#183;</tspan> FIX-137</text>
 
   <rect x="72" y="314" width="1056" height="196" fill="${C.panel}" stroke="${C.rule}" stroke-width="1"/>
   ${row(rows[0][0], rows[0][1], 358)}
