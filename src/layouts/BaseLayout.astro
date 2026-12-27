@@ -10,9 +10,9 @@ interface Props {
 
 const { title, description = '???, Junction41, SovGuard, and FIX-137.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-// Committed asset, regenerated on the host with `npm run og` (the Docker builder
-// image has no fonts, so it cannot rasterise text). A real stamp, not a mockup.
-const ogImage = new URL('/og.png', Astro.site).toString();
+// Committed asset: the neon "Au" card. Raise ?v= when the picture changes, because
+// Discord, Telegram, X and the rest cache previews by URL.
+const ogImage = new URL('/og.png?v=2', Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -30,7 +30,7 @@ const ogImage = new URL('/og.png', Astro.site).toString();
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Builds by Auto — ???, Junction41, SovGuard, and FIX-137." />
+    <meta property="og:image:alt" content="Au" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

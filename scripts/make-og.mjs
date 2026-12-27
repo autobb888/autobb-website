@@ -1,6 +1,7 @@
 /**
- * Generates public/og.png — the card that renders when autobb.app is pasted into
- * Discord, Telegram, Slack or X.
+ * Generates public/og-stamp.png — the FIX-137 readout card. It was the link preview
+ * for autobb.app until the neon "Au" card (public/og.png) replaced it, so it writes
+ * to its own file and cannot overwrite that one.
  *
  * It is a real FIX-137 readout, computed at build time from public/fix137.js, so
  * the preview shows the work rather than describing it.
@@ -20,7 +21,7 @@ import sharp from 'sharp';
 import fix137 from '../public/fix137.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT = join(HERE, '..', 'public', 'og.png');
+const OUT = join(HERE, '..', 'public', 'og-stamp.png');
 
 const C = {
   ground: '#0A0F1E',
@@ -73,4 +74,4 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 
 const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 writeFileSync(OUT, png);
-console.log(`og.png ${(png.length / 1024).toFixed(1)} KB · stamp ${r.id.slice(0, 16)}…`);
+console.log(`og-stamp.png ${(png.length / 1024).toFixed(1)} KB · stamp ${r.id.slice(0, 16)}…`);
